@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1099px" preserveAspectRatio="none" style="width:1255px;height:1099px;" version="1.1" viewBox="0 0 1255 1099" width="1255px" zoomAndPan="magnify"><defs/><g><!--MD5=[5f138c0ab7122219c39bffe65a49e236]
+cluster Leg--><rect fill="#F8FAFC" height="122.97" style="stroke: #334155; stroke-width: 1.2;" width="493" x="751.5" y="24.36"/><text fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="128" x="934" y="42.1189">Legend &amp; Role Coloring</text><!--MD5=[3cb958ec680740cc3f4d4767e4c0c749]
+entity RoleHost--><rect fill="#DBEAFE" height="65.9638" style="stroke: #334155; stroke-width: 1.2;" width="218" x="767.5" y="65.36"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="190" x="781.5" y="91.1189">Host Orchestrator (Dashield Python)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="175" x="781.5" y="114.1008">[Control Plane Initiator / Verifier]</text><!--MD5=[6fcb59122fff7cd3e92d38aa2bb365e6]
+entity RoleEdge--><rect fill="#DCFCE7" height="65.9638" style="stroke: #334155; stroke-width: 1.2;" width="218" x="1010.5" y="65.36"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="190" x="1024.5" y="91.1189">Edge MCU Node (libmicroshield C99)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="184" x="1024.5" y="114.1008">[Data Plane Inspector / Responder]</text><!--MD5=[0e44c5804586731a5bcb4bb4ec26accb]
+entity M_PING--><rect fill="#DBEAFE" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="211" x="524" y="53.87"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="121" x="538" y="79.6289">MSG_SYNC_PING (0x00)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="74" x="538" y="102.6108">[Host -&gt; Edge]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="183" x="538" y="125.5927">Initiates link discovery &amp; clock sync</text><!--MD5=[a0f7fb86b82da88865e70b9902431796]
+entity M_DESC--><rect fill="#DCFCE7" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="278" x="490.5" y="218.33"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="165" x="504.5" y="244.0889">MSG_NODE_DESCRIPTOR (0x01)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="74" x="504.5" y="267.0708">[Edge -&gt; Host]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="250" x="504.5" y="290.0527">Reports NodeID, FW Ver, Tree Hash &amp; FSM State</text><!--MD5=[ee463a63157a70e475ad90c94bf404f9]
+entity M_HB--><rect fill="#DCFCE7" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="279" x="24" y="366.27"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="171" x="38" y="392.0289">MSG_HEARTBEAT_BEACON (0x02)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="180" x="38" y="415.0108">[Edge -&gt; Host | Periodic T_hb = 5s]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="251" x="38" y="437.9927">Proves liveness &amp; reports benign frame counter</text><!--MD5=[629a665465653f25c545cbc9ecffff42]
+entity M_ALERT--><rect fill="#DCFCE7" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="305" x="477" y="366.27"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="152" x="491" y="392.0289">MSG_ANOMALY_ALERT (0x03)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="154" x="491" y="415.0108">[Edge -&gt; Host | Event-Driven]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="277" x="491" y="437.9927">Carries Verdict, FSM State, Glass-Box RuleID &amp; Vector</text><!--MD5=[4652fce4910bd7226b38b38d8b3d509b]
+entity M_SHADOW--><rect fill="#DCFCE7" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="324" x="812.5" y="366.27"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="195" x="826.5" y="392.0289">MSG_SHADOW_AUDIT_SAMPLE (0x04)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="208" x="826.5" y="415.0108">[Edge -&gt; Host | 1:K or Boundary &lt;= eps]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="296" x="826.5" y="437.9927">Carries Benign-Classified Vector &amp; Margin for Host Audit</text><!--MD5=[2f46456d60c77c9f8f52f7b73c1933b1]
+entity M_RESET--><rect fill="#DBEAFE" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="292" x="476.5" y="514.22"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="121" x="490.5" y="539.9789">CMD_RESET_FSM (0x10)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="194" x="490.5" y="562.9608">[Host -&gt; Edge | Authenticated Token]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="264" x="490.5" y="585.9427">Overrides FP quarantine &amp; restores NORMAL state</text><!--MD5=[4963b65dc3d75d27734ce54eaceaff34]
+entity M_OTA--><rect fill="#DBEAFE" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="291" x="640" y="838.11"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="149" x="654" y="863.8689">CMD_OTA_TREE_PUSH (0x11)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="193" x="654" y="886.8508">[Host -&gt; Edge | Atomic Node Stream]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="263" x="654" y="909.8327">Transmits updated ms_tree_node_t[] array (D &lt;= 8)</text><!--MD5=[af4edf243c74b461b388d97d566ecca0]
+entity M_ACK--><rect fill="#DCFCE7" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="250" x="454.5" y="1000.05"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="113" x="468.5" y="1025.8089">MSG_CMD_ACK (0x20)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="74" x="468.5" y="1048.7908">[Edge -&gt; Host]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="222" x="468.5" y="1071.7727">Confirms CRC-16 validity &amp; state transition</text><!--MD5=[79235388cda323d0f7f7099ad9a2c52d]
+entity M_NACK--><rect fill="#FEE2E2" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="304" x="623.5" y="676.16"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="182" x="637.5" y="701.9189">MSG_CMD_NACK_ROLLBACK (0x21)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="74" x="637.5" y="724.9008">[Edge -&gt; Host]</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="276" x="637.5" y="747.8827">Reports CRC/Auth failure; keeps previous checkpoint</text><!--MD5=[a0901d0ad5c7d8bd274633ba8ec253ef]
+link M_PING to M_DESC--><path d="M629.5,143.28 C629.5,143.28 629.5,211.4 629.5,211.4 " fill="none" id="M_PING-&gt;M_DESC" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="629.5,216.4,633.5,207.4,629.5,211.4,625.5,207.4,629.5,216.4" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="81" x="660" y="179.02">Admissible Reply</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="132" x="634.5" y="192.64">(Within T_timeout = 500ms)</text><!--MD5=[d00f340865bb221a465896ed486b2f21]
+link M_DESC to M_HB--><path d="M490.1,263 C368.03,263 210,263 210,263 C210,263 210,359.5 210,359.5 " fill="none" id="M_DESC-&gt;M_HB" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="210,364.5,214,355.5,210,359.5,206,355.5,210,364.5" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="118" x="322.5" y="340.96">Enters Operational Loop</text><!--MD5=[9d25ab50f6a88ee0b5414568a3ef9f51]
+link M_DESC to M_ALERT--><path d="M629.5,307.59 C629.5,307.59 629.5,359.34 629.5,359.34 " fill="none" id="M_DESC-&gt;M_ALERT" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="629.5,364.34,633.5,355.34,629.5,359.34,625.5,355.34,629.5,364.34" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="127" x="634.5" y="340.96">On Inline Attack Detection</text><!--MD5=[86c138fbb29d0b03627d310c24938c48]
+link M_DESC to M_SHADOW--><path d="M768.99,263 C834.75,263 899,263 899,263 C899,263 899,359.5 899,359.5 " fill="none" id="M_DESC-&gt;M_SHADOW" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="899,364.5,903,355.5,899,359.5,895,355.5,899,364.5" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="143" x="889.5" y="340.96">On Stratified / Boundary Gate</text><!--MD5=[6e8cc19d7b5cb5e4888275cd16908da2]
+link M_HB to M_HB--><path d="M117,366.15 C117,350.62 117,337 117,337 C117,337 6,337 6,337 C6,337 6,485 6,485 C6,485 163.5,485 163.5,485 C163.5,485 163.5,462.17 163.5,462.17 " fill="none" id="M_HB-&gt;M_HB" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="163.5,457.17,159.5,466.17,163.5,462.17,167.5,466.17,163.5,457.17" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[0ed8340e13e0aac977096a237927bc38]
+link M_ALERT to M_RESET--><path d="M622.75,455.53 C622.75,455.53 622.75,507.28 622.75,507.28 " fill="none" id="M_ALERT-&gt;M_RESET" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="622.75,512.28,626.75,503.28,622.75,507.28,618.75,503.28,622.75,512.28" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="126" x="629.5" y="488.91">If SecOps Flags Verified FP</text><!--MD5=[5def917193f7ad4159e4e253925447e7]
+link M_SHADOW to M_OTA--><path d="M1033.75,455.6 C1033.75,573.48 1033.75,883 1033.75,883 C1033.75,883 937.86,883 937.86,883 " fill="none" id="M_SHADOW-&gt;M_OTA" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="932.86,883,941.86,887,937.86,883,941.86,879,932.86,883" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="107" x="992.5" y="636.85">If Shadow Audit + Drift</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="113" x="989.5" y="650.47">Trigger Tree Retraining</text><!--MD5=[c2a712a86e33b05260567237c07890f1]
+link M_RESET to M_ACK--><path d="M550,603.53 C550,603.53 550,993.29 550,993.29 " fill="none" id="M_RESET-&gt;M_ACK" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="550,998.29,554,989.29,550,993.29,546,989.29,550,998.29" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="92" x="563.5" y="798.8">CRC-16 &amp; Token OK</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="82" x="568.5" y="812.42">(FSM -&gt; NORMAL)</text><!--MD5=[57b82c537b10832df1152d85a6a58fe5]
+link M_RESET to M_NACK--><path d="M671.83,603.37 C671.83,603.37 671.83,669.31 671.83,669.31 " fill="none" id="M_RESET-&gt;M_NACK" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="671.83,674.31,675.83,665.31,671.83,669.31,667.83,665.31,671.83,674.31" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="119" x="626.5" y="643.85">Invalid Token / CRC Error</text><!--MD5=[d390a7b5db4adfb3de97e7882a2a027e]
+link M_NACK to M_RESET--><path d="M720.17,675.95 C720.17,675.95 720.17,610.02 720.17,610.02 " fill="none" id="M_NACK-&gt;M_RESET" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="720.17,605.02,716.17,614.02,720.17,610.02,724.17,614.02,720.17,605.02" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="88" x="790.5" y="636.85">Host Retry (Max 3,</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="98" x="785.5" y="650.47">Exponential Backoff)</text><!--MD5=[4088e890377bf4c1dbe919e4d7bb2400]
+link M_OTA to M_ACK--><path d="M672.25,927.26 C672.25,927.26 672.25,993.2 672.25,993.2 " fill="none" id="M_OTA-&gt;M_ACK" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="672.25,998.2,676.25,989.2,672.25,993.2,668.25,989.2,672.25,998.2" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="102" x="700" y="960.74">Tree Depth &amp; CRC OK</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="105" x="698.5" y="974.36">(Atomic Pointer Swap)</text><!--MD5=[4d6887c38ad18cc50420025962623769]
+link M_OTA to M_NACK--><path d="M735.83,837.9 C735.83,837.9 735.83,771.97 735.83,771.97 " fill="none" id="M_OTA-&gt;M_NACK" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="735.83,766.97,731.83,775.97,735.83,771.97,739.83,775.97,735.83,766.97" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="69" x="863" y="798.8">Corrupt Frame</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="128" x="833.5" y="812.42">(Rollback to Previous Tree)</text><!--MD5=[4904b912c4490ef239bacb08657b73d8]
+link M_NACK to M_OTA--><path d="M831.67,765.32 C831.67,765.32 831.67,831.25 831.67,831.25 " fill="none" id="M_NACK-&gt;M_OTA" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="831.67,836.25,835.67,827.25,831.67,831.25,827.67,827.25,831.67,836.25" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="88" x="700.5" y="798.8">Host Retry (Max 3,</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="98" x="695.5" y="812.42">Exponential Backoff)</text><!--MD5=[197b5b88a5ce37d81d7de402d82a3163]
+@startuml
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam Padding 4
+
+skinparam rectangle {
+    BorderColor #334155
+    BorderThickness 1.2
+    FontColor #0F172A
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #334155
+    FontColor #0F172A
+    FontSize 10
+}
+
+rectangle "Legend & Role Coloring" as Leg #F8FAFC {
+    rectangle "Host Orchestrator (Dashield Python)\n[Control Plane Initiator / Verifier]" as RoleHost #DBEAFE
+    rectangle "Edge MCU Node (libmicroshield C99)\n[Data Plane Inspector / Responder]" as RoleEdge #DCFCE7
+}
+
+rectangle "MSG_SYNC_PING (0x00)\n[Host -> Edge]\nInitiates link discovery & clock sync" as M_PING #DBEAFE
+rectangle "MSG_NODE_DESCRIPTOR (0x01)\n[Edge -> Host]\nReports NodeID, FW Ver, Tree Hash & FSM State" as M_DESC #DCFCE7
+
+rectangle "MSG_HEARTBEAT_BEACON (0x02)\n[Edge -> Host | Periodic T_hb = 5s]\nProves liveness & reports benign frame counter" as M_HB #DCFCE7
+
+rectangle "MSG_ANOMALY_ALERT (0x03)\n[Edge -> Host | Event-Driven]\nCarries Verdict, FSM State, Glass-Box RuleID & Vector" as M_ALERT #DCFCE7
+
+rectangle "MSG_SHADOW_AUDIT_SAMPLE (0x04)\n[Edge -> Host | 1:K or Boundary <= eps]\nCarries Benign-Classified Vector & Margin for Host Audit" as M_SHADOW #DCFCE7
+
+rectangle "CMD_RESET_FSM (0x10)\n[Host -> Edge | Authenticated Token]\nOverrides FP quarantine & restores NORMAL state" as M_RESET #DBEAFE
+
+rectangle "CMD_OTA_TREE_PUSH (0x11)\n[Host -> Edge | Atomic Node Stream]\nTransmits updated ms_tree_node_t[] array (D <= 8)" as M_OTA #DBEAFE
+
+rectangle "MSG_CMD_ACK (0x20)\n[Edge -> Host]\nConfirms CRC-16 validity & state transition" as M_ACK #DCFCE7
+
+rectangle "MSG_CMD_NACK_ROLLBACK (0x21)\n[Edge -> Host]\nReports CRC/Auth failure; keeps previous checkpoint" as M_NACK #FEE2E2
+
+M_PING - -> M_DESC : "Admissible Reply\n(Within T_timeout = 500ms)"
+M_DESC - -> M_HB : "Enters Operational Loop"
+M_DESC - -> M_ALERT : "On Inline Attack Detection"
+M_DESC - -> M_SHADOW : "On Stratified / Boundary Gate"
+
+M_HB - -> M_HB : "Periodic Liveness Cycle\n(Every 5,000 ms)"
+M_ALERT - -> M_RESET : "If SecOps Flags Verified FP"
+M_SHADOW - -> M_OTA : "If Shadow Audit + Drift\nTrigger Tree Retraining"
+
+M_RESET - -> M_ACK : "CRC-16 & Token OK\n(FSM -> NORMAL)"
+M_RESET - -> M_NACK : "Invalid Token / CRC Error"
+
+M_OTA - -> M_ACK : "Tree Depth & CRC OK\n(Atomic Pointer Swap)"
+M_OTA - -> M_NACK : "Corrupt Frame\n(Rollback to Previous Tree)"
+
+M_NACK - -> M_RESET : "Host Retry (Max 3,\nExponential Backoff)"
+M_NACK - -> M_OTA : "Host Retry (Max 3,\nExponential Backoff)"
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 25.0.5.1+2-1-26.10.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>

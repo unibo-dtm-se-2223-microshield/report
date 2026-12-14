@@ -1,0 +1,73 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam Padding 4
+
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+    BorderThickness 1.5
+    FontColor #0F172A
+    FontSize 12
+}
+
+skinparam rectangle {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    BorderThickness 1.2
+    FontColor #0F172A
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #334155
+    FontColor #0F172A
+    FontSize 10
+}
+
+package "Off-Runtime Upstream Sources (External & Internal Vendor Lifecycle)" as ExtCtx {
+    rectangle "Public Academic Corpora & Advisories\n- Bot-IoT (2018) & Edge-IIoTset (2022) CSVs\n- ACN / CSIRT Italia & CISA CVE Bulletins (Nov 2026)" as ExtData
+    rectangle "Internal Vendor Honeypot Campaign (Off-Runtime)\n- Isolated Cloud VPS Low-Interaction IIoT Decoy\n- Operated solely by Vendor Threat-Intel Ops (VS-01)\n- Emits GDPR-Anonymized CSV Snapshots (Appendix B)" as VendorHP #FFFBEB
+}
+
+package "Bounded Context 3: MLOps, Data Fusion & Code Generation (Python Analytical Plane)" as Ctx3 {
+    rectangle "MultiCorpusHarmonizerACL & VendorSnapshotValidator\n<<Anti-Corruption Layer (ACL) - FR-13>>\nVerifies GDPR IP-stripping, anti-poisoning & class balance;\ntranslates Argus/Zeek/ACN/Honeypot schemas to 8 Q8 features" as ACL_Data
+    rectangle "MLOps Domain Model\n- FeatureMatrix & DriftDistribution (PSI/K-S)\n- ConstrainedCARTTrainer (D <= 8)\n- C99TreeTranspilerFactory <<Builder/Factory>> (Apache 2.0)" as MLOpsModel
+}
+
+package "Shared Kernel (Cross-Platform Binary & Feature Contract)" as SharedKernel #FEF3C7 {
+    rectangle "Canonical Ubiquitous Contract (ms_types.h <-> shared_kernel.py)\n1. 8-Feature Vector Schema (12-Byte Naturally Aligned / Q8 Fixed-Point)\n2. 24-Byte Telemetry & Command Frame Layout (0xAA55 + CRC-16-CCITT)\n3. Glass-Box Rule ID & 5-State Mitigation Enumeration" as SK
+}
+
+package "Bounded Context 1: Edge Inspection & Containment (ANSI C99 Runtime Plane)" as Ctx1 {
+    rectangle "libmicroshield Static Engine (Bare-Metal / RTOS - Apache 2.0)\n- IngressFrame (Zero-Copy Pointer)\n- ms_feature_vec_t (12B Register Struct)\n- ms_tree_node_t[] (Static Flash Array in .rodata)\n- 5-State Leaky Bucket & Exp. Backoff FSM" as EdgeModel
+}
+
+package "Bounded Context 2: Fleet Supervision & Shadow Audit (Python Operational Plane)" as Ctx2 {
+    rectangle "BinaryStreamACLAdapter\n<<Anti-Corruption Layer (ACL)>>\nSanitizes raw UART/TCP byte streams,\nverifies CRC-16 & endianness" as ACL_Stream
+    rectangle "Supervision & Audit Domain Model\n- TelemetryEvent & AnomalyIncident <<Aggregate Root>>\n- ShadowAuditVerifierService (Unconstrained Host CART)\n- SQLiteWALRepository (Event Sourcing + CQRS)\n- 5-Tab MVC Console & NIS 2 / CRA Dossier Exporter" as SupModel
+}
+
+ExtData --> ACL_Data : "[U -> D] Conformist\n(Baseline CSV / JSON)"
+VendorHP --> ACL_Data : "[U -> D] Customer-Supplier\n(Versioned Frozen CSVs)"
+ACL_Data --> MLOpsModel : "CleanNormalizedCorpus"
+
+MLOpsModel --> EdgeModel : "[U -> D] Customer-Supplier\nGenerates drop-in C99 header\n(ms_tree_model.h, D <= 8)"
+
+EdgeModel ..> SK : "Conforms to C99 struct layout"
+SupModel ..> SK : "Conforms to Python dataclass"
+MLOpsModel ..> SK : "Quantizes thresholds to Q8/uint32"
+
+EdgeModel ==> ACL_Stream : "24-Byte Binary Stream\n(100% Alerts + 1:K Shadow Samples)"
+ACL_Stream --> SupModel : "Validated Domain Events"
+
+SupModel --> MLOpsModel : "[U -> D] Customer-Supplier\nFeeds Verified FP Overrides &\nUnmasked FN Discrepancies"
+
+@enduml
+

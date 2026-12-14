@@ -1,0 +1,107 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 10
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam ParticipantPadding 8
+skinparam BoxPadding 8
+
+skinparam sequence {
+    ArrowColor #334155
+    ActorBorderColor #334155
+    LifeLineBorderColor #64748B
+    LifeLineBackgroundColor #F1F5F9
+    ParticipantBorderColor #334155
+    ParticipantBackgroundColor #FFFFFF
+    ParticipantFontSize 10
+    ParticipantFontColor #0F172A
+}
+
+actor "Lentina Gigi\n(Customer SecOps Analyst)" as Analyst
+box "dashield.ui (MVC View)" #F8FAFC
+    participant "EdaDriftTranspilerTabView\n<<DashboardTabView>>" as TabView
+end box
+
+box "dashield.services (Application & MLOps Core)" #FFFFFF
+    participant "DashieldOrchestratorFacade\n<<Facade>>" as Facade
+    participant "MultiCorpusEDAEngine\n<<Analytical Service>>" as EDA
+    participant "ShadowAuditVerifierService\n<<Unconstrained CART & Drift>>" as Drift
+    participant "C99TreeTranspilerFactory\n<<Builder / Factory>>" as Transpiler
+end box
+
+box "dashield.adapters (Infrastructure & ACL)" #F8FAFC
+    participant "VendorSnapshotValidator\n<<ACL Gate FR-13>>" as Validator
+    participant "SQLiteWALRepository\n<<Repository>>" as Repo
+    participant "TelemetryTransportPort\n<<Strategy>>" as Transport
+end box
+
+== 1. Multi-Corpus Harmonization, Snapshot Validation & EDA ==
+
+Analyst -> TabView : Selects Baseline + Versioned Vendor Snapshot & Clicks "Run EDA"
+activate TabView
+TabView -> TabView : _validate_user_inputs() (Checks bin count & feature selection)
+TabView -> Facade : run_exploratory_analysis(corpora=["Bot-IoT", "Edge-IIoTset", "ACN-2026", "Honeypot-v1.0"])
+activate Facade
+Facade -> EDA : harmonize_corpora(paths)
+activate EDA
+EDA -> Validator : verify_gdpr_anonymization() & filter_anti_poisoning(honeypot_df)
+activate Validator
+Validator -> Validator : Assert 0 IP columns, drop scanner noise & rebalance against benign baseline
+Validator --> EDA : ValidatedHoneypotDF
+deactivate Validator
+EDA -> EDA : Drop NaN/Inf & duplicates, map protocols, quantize to Q8 integers
+EDA -> EDA : compute_univariate_stats() (Mean, Std, Median, IQR, Skewness)
+EDA -> EDA : compute_multivariate_matrices() (Pearson CC & Shannon Joint Entropy)
+EDA --> Facade : EDAReport(univariate_dict, pearson_mtx, joint_entropy_mtx)
+deactivate EDA
+Facade --> TabView : Return EDAReport DTO
+deactivate Facade
+TabView --> Analyst : Render Univariate Boxplots, Pearson Heatmap & Joint Entropy Table
+deactivate TabView
+
+== 2. Hybrid Concept Drift Assessment & Readiness Gauge Evaluation ==
+
+Analyst -> TabView : Inspects Global Readiness Gauge (Status: RED >= 80%)
+activate TabView
+TabView -> Facade : get_drift_and_readiness_status()
+activate Facade
+Facade -> Repo : query_discrepancies() (Fetch VERIFIED_FP & UNMASKED_FN)
+Repo --> Facade : list[AnomalyIncident]
+Facade -> Drift : compute_readiness_index(discrepancies, live_window)
+activate Drift
+Drift -> Drift : StatisticalAndCryptoUtils.compute_psi(baseline_dist, live_dist)
+Drift -> Drift : Combine Supervised Error Rate (DDM) + Unsupervised Max PSI
+Drift --> Facade : ReadinessStatus(index=86.4%, psi_max=0.24, status="RED")
+deactivate Drift
+Facade --> TabView : Return ReadinessStatus
+deactivate Facade
+TabView --> Analyst : Display Feature PSI Histograms & Highlight Retraining Alert
+deactivate TabView
+
+== 3. Constrained CART Retraining (D <= 8), C99 Transpilation & OTA Push ==
+
+Analyst -> TabView : Sets Max Depth D = 8 & Clicks "[Retrain Tree & Transpile to C99]"
+activate TabView
+TabView -> TabView : _validate_user_inputs() (Enforces 3 <= D <= 8 & eps > 0)
+TabView -> Facade : trigger_retraining_and_transpile(max_depth=8, eps_margin=5)
+activate Facade
+Facade -> Repo : load_harmonized_training_matrix_with_feedback()
+Repo --> Facade : (X_train, y_train, sample_weights)
+Facade -> Transpiler : train_constrained_cart(X_train, y_train, max_depth=8)
+activate Transpiler
+Transpiler -> Transpiler : Fit DecisionTreeClassifier(criterion="gini", max_depth=8)
+Transpiler -> Transpiler : Verify macro F1 >= 0.92 & extract_glass_box_rules()
+Transpiler -> Transpiler : transpile_to_c99_header() -> Emit Apache 2.0 ms_tree_model.h (IR-06)
+Transpiler --> Facade : C99ModelArtifact(header_code, rule_map, metrics)
+deactivate Transpiler
+Facade -> Repo : persist_model_version(artifact)
+Facade -> Transport : send_command(CMD_OTA_TREE_PUSH, node_id=0xFF, payload=nodes)
+Transport --> Facade : MSG_CMD_ACK (Atomic Pointer Swap Confirmed)
+Facade --> TabView : Return C99ModelArtifact
+deactivate Facade
+TabView --> Analyst : Display Live Apache 2.0 ANSI C99 Header Preview & Confusion Matrix
+deactivate TabView
+
+@enduml
+

@@ -1,0 +1,66 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam Padding 4
+
+skinparam rectangle {
+    BorderColor #334155
+    BorderThickness 1.2
+    FontColor #0F172A
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #334155
+    FontColor #0F172A
+    FontSize 10
+}
+
+rectangle "Legend & Role Coloring" as Leg #F8FAFC {
+    rectangle "Host Orchestrator (Dashield Python)\n[Control Plane Initiator / Verifier]" as RoleHost #DBEAFE
+    rectangle "Edge MCU Node (libmicroshield C99)\n[Data Plane Inspector / Responder]" as RoleEdge #DCFCE7
+}
+
+rectangle "MSG_SYNC_PING (0x00)\n[Host -> Edge]\nInitiates link discovery & clock sync" as M_PING #DBEAFE
+rectangle "MSG_NODE_DESCRIPTOR (0x01)\n[Edge -> Host]\nReports NodeID, FW Ver, Tree Hash & FSM State" as M_DESC #DCFCE7
+
+rectangle "MSG_HEARTBEAT_BEACON (0x02)\n[Edge -> Host | Periodic T_hb = 5s]\nProves liveness & reports benign frame counter" as M_HB #DCFCE7
+
+rectangle "MSG_ANOMALY_ALERT (0x03)\n[Edge -> Host | Event-Driven]\nCarries Verdict, FSM State, Glass-Box RuleID & Vector" as M_ALERT #DCFCE7
+
+rectangle "MSG_SHADOW_AUDIT_SAMPLE (0x04)\n[Edge -> Host | 1:K or Boundary <= eps]\nCarries Benign-Classified Vector & Margin for Host Audit" as M_SHADOW #DCFCE7
+
+rectangle "CMD_RESET_FSM (0x10)\n[Host -> Edge | Authenticated Token]\nOverrides FP quarantine & restores NORMAL state" as M_RESET #DBEAFE
+
+rectangle "CMD_OTA_TREE_PUSH (0x11)\n[Host -> Edge | Atomic Node Stream]\nTransmits updated ms_tree_node_t[] array (D <= 8)" as M_OTA #DBEAFE
+
+rectangle "MSG_CMD_ACK (0x20)\n[Edge -> Host]\nConfirms CRC-16 validity & state transition" as M_ACK #DCFCE7
+
+rectangle "MSG_CMD_NACK_ROLLBACK (0x21)\n[Edge -> Host]\nReports CRC/Auth failure; keeps previous checkpoint" as M_NACK #FEE2E2
+
+M_PING --> M_DESC : "Admissible Reply\n(Within T_timeout = 500ms)"
+M_DESC --> M_HB : "Enters Operational Loop"
+M_DESC --> M_ALERT : "On Inline Attack Detection"
+M_DESC --> M_SHADOW : "On Stratified / Boundary Gate"
+
+M_HB --> M_HB : "Periodic Liveness Cycle\n(Every 5,000 ms)"
+M_ALERT --> M_RESET : "If SecOps Flags Verified FP"
+M_SHADOW --> M_OTA : "If Shadow Audit + Drift\nTrigger Tree Retraining"
+
+M_RESET --> M_ACK : "CRC-16 & Token OK\n(FSM -> NORMAL)"
+M_RESET --> M_NACK : "Invalid Token / CRC Error"
+
+M_OTA --> M_ACK : "Tree Depth & CRC OK\n(Atomic Pointer Swap)"
+M_OTA --> M_NACK : "Corrupt Frame\n(Rollback to Previous Tree)"
+
+M_NACK --> M_RESET : "Host Retry (Max 3,\nExponential Backoff)"
+M_NACK --> M_OTA : "Host Retry (Max 3,\nExponential Backoff)"
+
+@enduml
+

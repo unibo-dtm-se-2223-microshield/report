@@ -37,14 +37,14 @@ skinparam arrow {
     FontSize 10
 }
 
-node "Physical Hardware-in-the-Loop Tier\n(Real Industrial Field Option)" as HWNode {
+node "Physical Hardware-in-the-Loop Tier\n(Real Industrial Field Target)" as HWNode {
     node "STM32F407RE Nucleo / Eval Board\n[ARM Cortex-M4F @ 168 MHz, 192KB SRAM]" as STM32 {
         artifact "libmicroshield.a\n(Compiled via arm-none-eabi-gcc)" as FWLib
-        artifact "DWT CYCCNT Profiler\n& MatMul FPU vs Int8 Testbed" as FWBench
+        artifact "DWT CYCCNT Profiler\n& MatMul FPU vs Int8 Testbed (App. A)" as FWBench
     }
 }
 
-node "Docker Engine Host (Virtualized Verification Cluster - bridge net: 172.28.0.0/16)" as DockerHost {
+node "Customer / CI Docker Host (Bridge Net: 172.28.0.0/16)" as DockerHost {
 
     node "Container 1..N: edge-node-01 .. edge-node-0N\n[Ubuntu / GCC C99 Runtime]" as EdgeContainers {
         artifact "ms_edge_node_daemon (C99 Binary)" as EdgeDaemon
@@ -56,7 +56,14 @@ node "Docker Engine Host (Virtualized Verification Cluster - bridge net: 172.28.
         artifact "dashield-web (Streamlit Server :8501)" as DashWeb
         artifact "dashield-collector (Async Bridge Daemon)" as DashDaemon
         artifact "scikit-learn / scipy / pyserial" as DashDeps
-        database "dashield_audit.db (SQLite WAL)\n+ Bot-IoT & Edge-IIoTset Corpora" as DashDB
+        database "dashield_audit.db (SQLite WAL)\n+ Baseline & Frozen Honeypot CSVs" as DashDB
+    }
+}
+
+node "Off-Runtime Vendor Infrastructure (Public Cloud VPS)\n[Segregated from Customer OT & CI/CD - Ref. App. B]" as VendorVPS #FFFBEB {
+    node "Container: dashield-honeypot\n[Read-Only, Non-Root, cgroups Capped]" as HPContainer {
+        artifact "Low-Interaction IIoT Decoy\n(Modbus :502, MQTT :1883, HTTP :8080)" as HPApp
+        artifact "Host Firewall (Egress OUTPUT DROP)\n+ GDPR IP-Strip & Anti-Poisoning Script" as HPFW
     }
 }
 
@@ -66,8 +73,10 @@ node "Operator Workstation\n(SecOps / CDO / Firmware Eng.)" as ClientPC {
 
 STM32 <==> DashDaemon : Physical UART (/dev/ttyACM0)\n115200 bps, 24B CRC-16 Frames
 EdgeDaemon <==> DashDaemon : Virtual Serial over TCP Socket\n(DNS: dashield-orchestrator:9999)
+VendorVPS ..> DashDB : Off-Runtime Release Delivery\n(Versioned GDPR-Sanitized CSVs)
 DashDaemon --> DashDB : Concurrent WAL Writes
 DashWeb <--> DashDB : Analytical Queries
 Browser <==> DashWeb : HTTP / WebSocket (:8501)
 
 @enduml
+

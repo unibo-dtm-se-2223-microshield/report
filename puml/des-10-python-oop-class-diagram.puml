@@ -1,0 +1,257 @@
+@startuml
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 10
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 20
+skinparam ranksep 30
+skinparam Padding 3
+
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+    BorderThickness 1.4
+    FontColor #0F172A
+    FontSize 11
+}
+
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    BorderThickness 1.1
+    FontColor #0F172A
+    AttributeFontColor #1E293B
+    AttributeFontSize 9
+}
+
+skinparam arrow {
+    Color #334155
+    FontColor #0F172A
+    FontSize 9
+}
+
+package "dashield.domain (Core Entities, Value Objects & Utilities)" as PkgDomain {
+
+    class TelemetryEvent <<Value Object / Immutable>> {
+        + {static} __slots__ : tuple[str, ...]
+        - __node_id : int
+        - __seq_ts : int
+        - __msg_type : int
+        - __verdict : int
+        - __fsm_state : int
+        - __rule_id : int
+        - __features : tuple[int, ...]
+        - __is_boundary : bool
+        --
+        + __init__(node_id: int, seq_ts: int, ...) : None
+        + {static} from_raw_bytes(frame: bytes) : TelemetryEvent
+        + {static} from_c99_struct(res: Any) : TelemetryEvent
+        + {static} from_csv_record(row: dict[str, Any]) : TelemetryEvent
+        + node_id() : int <<@property>>
+        + features() : tuple[int, ...] <<@property>>
+        + __eq__(other: object) : bool
+        + __hash__() : int
+        + __repr__() : str
+        + __str__() : str
+    }
+
+    class AnomalyIncident <<Aggregate Root / Entity>> {
+        + {static} __slots__ : tuple[str, ...]
+        - __incident_id : str
+        - __source_event : TelemetryEvent
+        - __rule_boolean_path : str
+        - __status : str
+        - __operator_notes : str
+        --
+        + __init__(incident_id: str, event: TelemetryEvent, path: str) : None
+        + {static} from_edge_alert(event: TelemetryEvent, path: str) : AnomalyIncident
+        + {static} from_unmasked_fn(event: TelemetryEvent, host_path: str) : AnomalyIncident
+        + mark_verified_fp(operator_id: str, reason: str) : None
+        + status() : str <<@property>>
+        + __eq__(other: object) : bool
+        + __hash__() : int
+        + __repr__() : str
+    }
+
+    class StatisticalAndCryptoUtils <<Stateless Utility>> {
+        + {static} compute_crc16_ccitt(data: bytes) : int
+        + {static} compute_shannon_entropy_q8(payload: bytes) : int
+        + {static} compute_psi(expected: list[float], actual: list[float]) : float
+        + {static} compute_joint_entropy(x_bins: list[int], y_bins: list[int]) : float
+        + {static} compute_pearson_matrix(matrix: list[list[float]]) : list[list[float]]
+    }
+}
+
+package "dashield.ports & dashield.adapters (Hexagonal Boundary)" as PkgAdapters {
+
+    abstract class TelemetryTransportPort <<Strategy Interface / ABC>> {
+        # _endpoint_uri : str
+        # _is_connected : bool
+        --
+        + {abstract} open_channel() : None
+        + {abstract} read_frame() : TelemetryEvent | None
+        + {abstract} send_command(cmd_type: int, node_id: int, arg: int) : bool
+        + {abstract} close_channel() : None
+    }
+
+    class PhysicalUartTransport <<Concrete Strategy>> {
+        - __serial_port : Serial
+        - __baud_rate : int
+        --
+        + open_channel() : None
+        + read_frame() : TelemetryEvent | None
+        + send_command(cmd_type: int, node_id: int, arg: int) : bool
+        + close_channel() : None
+    }
+
+    class VirtualTcpTransport <<Concrete Strategy>> {
+        - __socket : socket
+        --
+        + open_channel() : None
+        + read_frame() : TelemetryEvent | None
+        + send_command(cmd_type: int, node_id: int, arg: int) : bool
+        + close_channel() : None
+    }
+
+    class NativeC99FfiTransport <<Concrete Strategy>> {
+        - __cdll_handle : CDLL
+        --
+        + open_channel() : None
+        + read_frame() : TelemetryEvent | None
+        + send_command(cmd_type: int, node_id: int, arg: int) : bool
+        + close_channel() : None
+    }
+
+    abstract class TelemetryObserver <<Observer Interface / ABC>> {
+        + {abstract} on_telemetry_event(event: TelemetryEvent) : None
+    }
+
+    class SQLiteWALRepository <<Repository & Observer>> {
+        - __db_path : str
+        --
+        + on_telemetry_event(event: TelemetryEvent) : None
+        + save_incident(incident: AnomalyIncident) : None
+        + query_recent_events(limit: int) : list[TelemetryEvent]
+        + query_discrepancies() : list[AnomalyIncident]
+    }
+
+    class VendorSnapshotValidator <<ACL Adapter / FR-13>> {
+        - __max_attack_ratio : float
+        - __forbidden_columns : frozenset[str]
+        --
+        + verify_gdpr_anonymization(df: Any) : bool
+        + filter_anti_poisoning(df: Any) : Any
+        + rebalance_against_baseline(attack_df: Any, benign_df: Any) : Any
+    }
+}
+
+package "dashield.services (Application & MLOps Core)" as PkgServices {
+
+    class MultiCorpusEDAEngine <<Analytical Service>> {
+        - __feature_names : tuple[str, ...]
+        - __validator : VendorSnapshotValidator
+        --
+        + harmonize_corpora(paths: dict[str, str]) : Any
+        + compute_univariate_stats(df: Any) : dict[str, dict[str, float]]
+        + compute_multivariate_matrices(df: Any) : tuple[Any, Any]
+    }
+
+    class ShadowAuditVerifierService <<Observer & Unconstrained CART>> {
+        - __unconstrained_cart : DecisionTreeClassifier
+        - __fp_count : int
+        - __fn_count : int
+        --
+        + on_telemetry_event(event: TelemetryEvent) : None
+        + evaluate_shadow_sample(event: TelemetryEvent) : tuple[bool, str]
+        + compute_readiness_index() : float
+    }
+
+    class C99TreeTranspilerFactory <<Builder / Factory>> {
+        - __max_depth : int
+        - __eps_margin : int
+        - __license_header : str
+        --
+        + train_constrained_cart(X: Any, y: Any, max_depth: int) : DecisionTreeClassifier
+        + extract_glass_box_rules(estimator: DecisionTreeClassifier) : dict[int, str]
+        + transpile_to_c99_header(estimator: DecisionTreeClassifier) : str
+    }
+
+    class DashieldOrchestratorFacade <<Facade Pattern>> {
+        - __transport : TelemetryTransportPort
+        - __repository : SQLiteWALRepository
+        - __eda_engine : MultiCorpusEDAEngine
+        - __audit_drift : ShadowAuditVerifierService
+        - __transpiler : C99TreeTranspilerFactory
+        --
+        + flag_false_positive_and_reset(incident_id: str, operator: str) : bool
+        + trigger_retraining_and_transpile(max_depth: int) : str
+        + export_nis2_cra_dossier(output_fmt: str) : str
+    }
+}
+
+package "dashield.ui (5-Tab Stateful MVC Hierarchy)" as PkgUI {
+
+    abstract class DashboardTabView <<Template Method / ABC>> {
+        # _tab_title : str
+        --
+        + render(facade: DashieldOrchestratorFacade) : None
+        # {abstract} _validate_user_inputs() : bool
+        # {abstract} _render_tab_content(facade: DashieldOrchestratorFacade) : None
+    }
+
+    class TelecomLinkTabView <<Concrete View 1>> {
+        # _validate_user_inputs() : bool
+        # _render_tab_content(facade: DashieldOrchestratorFacade) : None
+    }
+
+    class GlassBoxInspectorTabView <<Concrete View 2>> {
+        # _validate_user_inputs() : bool
+        # _render_tab_content(facade: DashieldOrchestratorFacade) : None
+    }
+
+    class ShadowAuditTabView <<Concrete View 3>> {
+        # _validate_user_inputs() : bool
+        # _render_tab_content(facade: DashieldOrchestratorFacade) : None
+    }
+
+    class EdaDriftTranspilerTabView <<Concrete View 4>> {
+        # _validate_user_inputs() : bool
+        # _render_tab_content(facade: DashieldOrchestratorFacade) : None
+    }
+
+    class RedTeamComplianceTabView <<Concrete View 5>> {
+        # _validate_user_inputs() : bool
+        # _render_tab_content(facade: DashieldOrchestratorFacade) : None
+    }
+}
+
+AnomalyIncident *-- TelemetryEvent
+TelemetryEvent ..> StatisticalAndCryptoUtils : "validates CRC-16"
+
+TelemetryTransportPort <|-- PhysicalUartTransport
+TelemetryTransportPort <|-- VirtualTcpTransport
+TelemetryTransportPort <|-- NativeC99FfiTransport
+
+TelemetryObserver <|-- SQLiteWALRepository
+TelemetryObserver <|-- ShadowAuditVerifierService
+
+MultiCorpusEDAEngine *-- VendorSnapshotValidator
+
+DashieldOrchestratorFacade *-- TelemetryTransportPort
+DashieldOrchestratorFacade *-- SQLiteWALRepository
+DashieldOrchestratorFacade *-- MultiCorpusEDAEngine
+DashieldOrchestratorFacade *-- ShadowAuditVerifierService
+DashieldOrchestratorFacade *-- C99TreeTranspilerFactory
+
+DashboardTabView <|-- TelecomLinkTabView
+DashboardTabView <|-- GlassBoxInspectorTabView
+DashboardTabView <|-- ShadowAuditTabView
+DashboardTabView <|-- EdaDriftTranspilerTabView
+DashboardTabView <|-- RedTeamComplianceTabView
+
+DashboardTabView --> DashieldOrchestratorFacade : "invokes use-cases"
+
+@enduml
+

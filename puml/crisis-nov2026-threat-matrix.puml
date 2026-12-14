@@ -46,7 +46,7 @@ package "The Brownfield Paradox ('If Everything Is Connected, Everything Can Be 
 package "MicroShield & Dashield Engineering Countermeasures (Continuous CI/CD Loop)" as Solution {
     rectangle "1. C99 Edge Library (libmicroshield on STM32F407RE)\n- High-Entropy Command Injection Detection (Q8 LUT)\n- 5-State Leaky Bucket & Exp. Backoff FSM (Absorbs Spoofed Alert Storms\n  while Enforcing Autonomous Hardware Lockdown on Sustained Attacks)" as SolEdge
 
-    rectangle "2. Dashield Asymmetric Shadow Auditor (Pure Python OOP)\n- 1:K & Boundary-Adjacent Benign Sampling over UART\n- 100-Tree Random Forest Ensemble Unmasks Stealthy Setpoint Tampering (FNs)\n- Intrinsic Glass-Box Rule Inspector Enables Instant FP Override" as SolHost
+    rectangle "2. Dashield Asymmetric Shadow Auditor (Pure Python OOP)\n- 1:K & Boundary-Adjacent Benign Sampling over UART\n- Unconstrained Host CART Verifier Unmasks Stealthy Setpoint Tampering (FNs)\n- Intrinsic Glass-Box Rule Inspector Enables Instant FP Override" as SolHost
 
     rectangle "3. Threat-Driven CI/CD Gate (ACN / CSIRT Advisory Ingestion)\n- Codifies ACN & CISA CVE Bulletins into Automated Regression Suites\n- Verifies Detection Recall, Zero-Malloc & WCET Bounds on Every Commit\n- Auto-Transpiles Updated C99 Node Array (ms_tree_node_t[]) for OTA Push" as SolCICD
 }

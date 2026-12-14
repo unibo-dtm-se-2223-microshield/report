@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1043px" preserveAspectRatio="none" style="width:1705px;height:1043px;" version="1.1" viewBox="0 0 1705 1043" width="1705px" zoomAndPan="magnify"><defs/><g><!--MD5=[12f1c61e23e8f087a19057d3493c0583]
+cluster ExtCtx--><polygon fill="#FFFFFF" points="22,24.31,450,24.31,457,54.6541,685,54.6541,685,222.24,22,222.24,22,24.31" style="stroke: #334155; stroke-width: 1.5;"/><line style="stroke: #334155; stroke-width: 1.5;" x1="22" x2="457" y1="54.6541" y2="54.6541"/><text fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="414" x="30" y="43.1381">Off-Runtime Upstream Sources (External &amp; Internal Vendor Lifecycle)</text><!--MD5=[d6893ddacfc163b66255aa4896aeac07]
+cluster Ctx3--><polygon fill="#FFFFFF" points="32,291.24,554,291.24,561,321.5841,564,321.5841,564,766.58,32,766.58,32,291.24" style="stroke: #334155; stroke-width: 1.5;"/><line style="stroke: #334155; stroke-width: 1.5;" x1="32" x2="561" y1="321.5841" y2="321.5841"/><text fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="508" x="40" y="310.0681">Bounded Context 3: MLOps, Data Fusion &amp; Code Generation (Python Analytical Plane)</text><!--MD5=[c37d907dd0215abc662428734a62505b]
+cluster SharedKernel--><polygon fill="#FEF3C7" points="690,833.07,1045,833.07,1052,863.4141,1130,863.4141,1130,1031,690,1031,690,833.07" style="stroke: #334155; stroke-width: 1.5;"/><line style="stroke: #334155; stroke-width: 1.5;" x1="690" x2="1052" y1="863.4141" y2="863.4141"/><text fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="341" x="698" y="851.8981">Shared Kernel (Cross-Platform Binary &amp; Feature Contract)</text><!--MD5=[00a3c055542efa0946610aab2279b438]
+cluster Ctx1--><polygon fill="#FFFFFF" points="1190,557.16,1673,557.16,1680,587.5041,1683,587.5041,1683,778.07,1190,778.07,1190,557.16" style="stroke: #334155; stroke-width: 1.5;"/><line style="stroke: #334155; stroke-width: 1.5;" x1="1190" x2="1680" y1="587.5041" y2="587.5041"/><text fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="469" x="1198" y="575.9881">Bounded Context 1: Edge Inspection &amp; Containment (ANSI C99 Runtime Plane)</text><!--MD5=[0a004660fd83d6cecd8e63bb38f38f82]
+cluster Ctx2--><polygon fill="#FFFFFF" points="654,291.24,1156,291.24,1163,321.5841,1166,321.5841,1166,778.07,654,778.07,654,291.24" style="stroke: #334155; stroke-width: 1.5;"/><line style="stroke: #334155; stroke-width: 1.5;" x1="654" x2="1163" y1="321.5841" y2="321.5841"/><text fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="488" x="662" y="310.0681">Bounded Context 2: Fleet Supervision &amp; Shadow Audit (Python Operational Plane)</text><!--MD5=[63b3a27e2f2cfb428c5fa90311369525]
+entity ExtData--><rect fill="#F8FAFC" height="88.9457" style="stroke: #334155; stroke-width: 1.2;" width="292" x="38" y="105.8"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="199" x="52" y="131.5589">Public Academic Corpora &amp; Advisories</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="220" x="52" y="154.5408">- Bot-IoT (2018) &amp; Edge-IIoTset (2022) CSVs</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="264" x="52" y="177.5227">- ACN / CSIRT Italia &amp; CISA CVE Bulletins (Nov 2026)</text><!--MD5=[101e28a3c63597e31c93daa437092f90]
+entity VendorHP--><rect fill="#FFFBEB" height="111.9276" style="stroke: #334155; stroke-width: 1.2;" width="314" x="355" y="94.31"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="269" x="369" y="120.0689">Internal Vendor Honeypot Campaign (Off-Runtime)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="252" x="369" y="143.0508">- Isolated Cloud VPS Low-Interaction IIoT Decoy</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="275" x="369" y="166.0327">- Operated solely by Vendor Threat-Intel Ops (VS-01)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="286" x="369" y="189.0146">- Emits GDPR-Anonymized CSV Snapshots (Appendix B)</text><!--MD5=[7c6e06a5318068bdb9b5aa9c0e98d172]
+entity ACL_Data--><rect fill="#F8FAFC" height="111.9276" style="stroke: #334155; stroke-width: 1.2;" width="357" x="114.5" y="361.24"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="297" x="128.5" y="386.9989">MultiCorpusHarmonizerACL &amp; VendorSnapshotValidator</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="196" x="128.5" y="409.9808">«Anti-Corruption Layer (ACL) - FR-13»</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="305" x="128.5" y="432.9627">Verifies GDPR IP-stripping, anti-poisoning &amp; class balance;</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="329" x="128.5" y="455.9446">translates Argus/Zeek/ACN/Honeypot schemas to 8 Q8 features</text><!--MD5=[5a0bc87f862b12c26d4602422752953f]
+entity MLOpsModel--><rect fill="#F8FAFC" height="111.9276" style="stroke: #334155; stroke-width: 1.2;" width="330" x="128" y="638.65"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="117" x="142" y="664.4089">MLOps Domain Model</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="229" x="142" y="687.3908">- FeatureMatrix &amp; DriftDistribution (PSI/K-S)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="177" x="142" y="710.3727">- ConstrainedCARTTrainer (D &lt;= 8)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="302" x="142" y="733.3546">- C99TreeTranspilerFactory «Builder/Factory» (Apache 2.0)</text><!--MD5=[2024fa4022dad57fd906e68765d3474e]
+entity SK--><rect fill="#F8FAFC" height="111.9276" style="stroke: #334155; stroke-width: 1.2;" width="407" x="706.5" y="903.07"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="339" x="720.5" y="928.8289">Canonical Ubiquitous Contract (ms_types.h &lt;-&gt; shared_kernel.py)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="372" x="720.5" y="951.8108">1. 8-Feature Vector Schema (12-Byte Naturally Aligned / Q8 Fixed-Point)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="379" x="720.5" y="974.7927">2. 24-Byte Telemetry &amp; Command Frame Layout (0xAA55 + CRC-16-CCITT)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="282" x="720.5" y="997.7746">3. Glass-Box Rule ID &amp; 5-State Mitigation Enumeration</text><!--MD5=[25ca832f5f5110e8d29f71cba8381435]
+entity EdgeModel--><rect fill="#F8FAFC" height="134.9094" style="stroke: #334155; stroke-width: 1.2;" width="342" x="1206" y="627.16"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="314" x="1220" y="652.9189">libmicroshield Static Engine (Bare-Metal / RTOS - Apache 2.0)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="185" x="1220" y="675.9008">- IngressFrame (Zero-Copy Pointer)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="204" x="1220" y="698.8827">- ms_feature_vec_t (12B Register Struct)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="250" x="1220" y="721.8646">- ms_tree_node_t[] (Static Flash Array in .rodata)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="217" x="1220" y="744.8465">- 5-State Leaky Bucket &amp; Exp. Backoff FSM</text><!--MD5=[45a09926cc1c3cba351b75fdaafb0344]
+entity ACL_Stream--><rect fill="#F8FAFC" height="111.9276" style="stroke: #334155; stroke-width: 1.2;" width="224" x="835" y="361.24"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="133" x="849" y="386.9989">BinaryStreamACLAdapter</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="157" x="849" y="409.9808">«Anti-Corruption Layer (ACL)»</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="196" x="849" y="432.9627">Sanitizes raw UART/TCP byte streams,</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="151" x="849" y="455.9446">verifies CRC-16 &amp; endianness</text><!--MD5=[b386829750148a9191f2823c5c1049a4]
+entity SupModel--><rect fill="#F8FAFC" height="134.9094" style="stroke: #334155; stroke-width: 1.2;" width="324" x="748" y="627.16"/><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="184" x="762" y="652.9189">Supervision &amp; Audit Domain Model</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="289" x="762" y="675.9008">- TelemetryEvent &amp; AnomalyIncident «Aggregate Root»</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="296" x="762" y="698.8827">- ShadowAuditVerifierService (Unconstrained Host CART)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="250" x="762" y="721.8646">- SQLiteWALRepository (Event Sourcing + CQRS)</text><text fill="#0F172A" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="271" x="762" y="744.8465">- 5-Tab MVC Console &amp; NIS 2 / CRA Dossier Exporter</text><!--MD5=[a06edaca44e9050bd2e580495827f929]
+link ExtData to ACL_Data--><path d="M222.25,194.95 C222.25,194.95 222.25,354.24 222.25,354.24 " fill="none" id="ExtData-&gt;ACL_Data" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="222.25,359.24,226.25,350.24,222.25,354.24,218.25,350.24,222.25,359.24" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="90" x="217" y="253.93">[U -&gt; D] Conformist</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="102" x="211" y="267.55">(Baseline CSV / JSON)</text><!--MD5=[f2ebb5c0d5996a4ba28d75170efe6177]
+link VendorHP to ACL_Data--><path d="M413.25,206.55 C413.25,206.55 413.25,354.48 413.25,354.48 " fill="none" id="VendorHP-&gt;ACL_Data" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="413.25,359.48,417.25,350.48,413.25,354.48,409.25,350.48,413.25,359.48" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="126" x="364" y="253.93">[U -&gt; D] Customer-Supplier</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="114" x="370" y="267.55">(Versioned Frozen CSVs)</text><!--MD5=[37a67bffc97617a6f2d1cf54d9d34f85]
+link ACL_Data to MLOpsModel--><path d="M293,473.34 C293,473.34 293,632.05 293,632.05 " fill="none" id="ACL_Data-&gt;MLOpsModel" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="293,637.05,297,628.05,293,632.05,289,628.05,293,637.05" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="116" x="298" y="520.35">CleanNormalizedCorpus</text><!--MD5=[256a5a0c5ce2a8a46ecc3467f019afca]
+link MLOpsModel to EdgeModel--><path d="M293,750.9 C293,789.21 293,833 293,833 C293,833 1377,833 1377,833 C1377,833 1377,768.7 1377,768.7 " fill="none" id="MLOpsModel-&gt;EdgeModel" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="1377,763.7,1373,772.7,1377,768.7,1381,772.7,1377,763.7" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="126" x="497" y="506.85">[U -&gt; D] Customer-Supplier</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="145" x="487.5" y="520.47">Generates drop-in C99 header</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="124" x="498" y="534.09">(ms_tree_model.h, D &lt;= 8)</text><!--MD5=[add3666fc4b67287d5fa297fcb449d78]
+link EdgeModel to SK--><path d="M1205.5,695 C1145.47,695 1092.75,695 1092.75,695 C1092.75,695 1092.75,896.2 1092.75,896.2 " fill="none" id="EdgeModel-&gt;SK" style="stroke: #334155; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#334155" points="1092.75,901.2,1096.75,892.2,1092.75,896.2,1088.75,892.2,1092.75,901.2" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="143" x="1240" y="809.76">Conforms to C99 struct layout</text><!--MD5=[7d5bdeb7328284b63c29f770f5d8f649]
+link SupModel to SK--><path d="M910,762.37 C910,762.37 910,896.11 910,896.11 " fill="none" id="SupModel-&gt;SK" style="stroke: #334155; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#334155" points="910,901.11,914,892.11,910,896.11,906,892.11,910,901.11" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="143" x="915" y="809.76">Conforms to Python dataclass</text><!--MD5=[8e09b00d6c834258172eb39a5bccc499]
+link MLOpsModel to SK--><path d="M458.41,713 C581.13,713 727.25,713 727.25,713 C727.25,713 727.25,896.08 727.25,896.08 " fill="none" id="MLOpsModel-&gt;SK" style="stroke: #334155; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#334155" points="727.25,901.08,731.25,892.08,727.25,896.08,723.25,892.08,727.25,901.08" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="168" x="503" y="809.76">Quantizes thresholds to Q8/uint32</text><!--MD5=[beddde815ad3d170373505ddb234ad55]
+link EdgeModel to ACL_Stream--><path d="M1377,626.7 C1377,544.52 1377,417 1377,417 C1377,417 1065.93,417 1065.93,417 " fill="none" id="EdgeModel-&gt;ACL_Stream" style="stroke: #334155; stroke-width: 2.0;"/><polygon fill="#334155" points="1060.93,417,1069.93,421,1065.93,417,1069.93,413,1060.93,417" style="stroke: #334155; stroke-width: 2.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="108" x="1273.5" y="513.35">24-Byte Binary Stream</text><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="173" x="1241" y="526.97">(100% Alerts + 1:K Shadow Samples)</text><!--MD5=[2a53b81a7f1f0ea028f1ef3d52e64841]
+link ACL_Stream to SupModel--><path d="M947,473.34 C947,473.34 947,620.28 947,620.28 " fill="none" id="ACL_Stream-&gt;SupModel" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="947,625.28,951,616.28,947,620.28,943,616.28,947,625.28" style="stroke: #334155; stroke-width: 1.0;"/><text fill="#0F172A" font-family="sans-serif" font-size="10" lengthAdjust="spacingAndGlyphs" textLength="121" x="927" y="520.35">Validated Domain Events</text><!--MD5=[8f01c3bbe18bf0cba9449e67c370d5b6]
+link SupModel to MLOpsModel--><path d="M747.89,676 C747.89,676 464.83,676 464.83,676 " fill="none" id="SupModel-&gt;MLOpsModel" style="stroke: #334155; stroke-width: 1.0;"/><polygon fill="#334155" points="459.83,676,468.83,680,464.83,676,468.83,672,459.83,676" style="stroke: #334155; stroke-width: 1.0;"/><!--MD5=[792f88e1808238b89f85d34064eebd24]
+@startuml
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam Padding 4
+
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+    BorderThickness 1.5
+    FontColor #0F172A
+    FontSize 12
+}
+
+skinparam rectangle {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    BorderThickness 1.2
+    FontColor #0F172A
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #334155
+    FontColor #0F172A
+    FontSize 10
+}
+
+package "Off-Runtime Upstream Sources (External & Internal Vendor Lifecycle)" as ExtCtx {
+    rectangle "Public Academic Corpora & Advisories\n- Bot-IoT (2018) & Edge-IIoTset (2022) CSVs\n- ACN / CSIRT Italia & CISA CVE Bulletins (Nov 2026)" as ExtData
+    rectangle "Internal Vendor Honeypot Campaign (Off-Runtime)\n- Isolated Cloud VPS Low-Interaction IIoT Decoy\n- Operated solely by Vendor Threat-Intel Ops (VS-01)\n- Emits GDPR-Anonymized CSV Snapshots (Appendix B)" as VendorHP #FFFBEB
+}
+
+package "Bounded Context 3: MLOps, Data Fusion & Code Generation (Python Analytical Plane)" as Ctx3 {
+    rectangle "MultiCorpusHarmonizerACL & VendorSnapshotValidator\n<<Anti-Corruption Layer (ACL) - FR-13>>\nVerifies GDPR IP-stripping, anti-poisoning & class balance;\ntranslates Argus/Zeek/ACN/Honeypot schemas to 8 Q8 features" as ACL_Data
+    rectangle "MLOps Domain Model\n- FeatureMatrix & DriftDistribution (PSI/K-S)\n- ConstrainedCARTTrainer (D <= 8)\n- C99TreeTranspilerFactory <<Builder/Factory>> (Apache 2.0)" as MLOpsModel
+}
+
+package "Shared Kernel (Cross-Platform Binary & Feature Contract)" as SharedKernel #FEF3C7 {
+    rectangle "Canonical Ubiquitous Contract (ms_types.h <-> shared_kernel.py)\n1. 8-Feature Vector Schema (12-Byte Naturally Aligned / Q8 Fixed-Point)\n2. 24-Byte Telemetry & Command Frame Layout (0xAA55 + CRC-16-CCITT)\n3. Glass-Box Rule ID & 5-State Mitigation Enumeration" as SK
+}
+
+package "Bounded Context 1: Edge Inspection & Containment (ANSI C99 Runtime Plane)" as Ctx1 {
+    rectangle "libmicroshield Static Engine (Bare-Metal / RTOS - Apache 2.0)\n- IngressFrame (Zero-Copy Pointer)\n- ms_feature_vec_t (12B Register Struct)\n- ms_tree_node_t[] (Static Flash Array in .rodata)\n- 5-State Leaky Bucket & Exp. Backoff FSM" as EdgeModel
+}
+
+package "Bounded Context 2: Fleet Supervision & Shadow Audit (Python Operational Plane)" as Ctx2 {
+    rectangle "BinaryStreamACLAdapter\n<<Anti-Corruption Layer (ACL)>>\nSanitizes raw UART/TCP byte streams,\nverifies CRC-16 & endianness" as ACL_Stream
+    rectangle "Supervision & Audit Domain Model\n- TelemetryEvent & AnomalyIncident <<Aggregate Root>>\n- ShadowAuditVerifierService (Unconstrained Host CART)\n- SQLiteWALRepository (Event Sourcing + CQRS)\n- 5-Tab MVC Console & NIS 2 / CRA Dossier Exporter" as SupModel
+}
+
+ExtData - -> ACL_Data : "[U -> D] Conformist\n(Baseline CSV / JSON)"
+VendorHP - -> ACL_Data : "[U -> D] Customer-Supplier\n(Versioned Frozen CSVs)"
+ACL_Data - -> MLOpsModel : "CleanNormalizedCorpus"
+
+MLOpsModel - -> EdgeModel : "[U -> D] Customer-Supplier\nGenerates drop-in C99 header\n(ms_tree_model.h, D <= 8)"
+
+EdgeModel ..> SK : "Conforms to C99 struct layout"
+SupModel ..> SK : "Conforms to Python dataclass"
+MLOpsModel ..> SK : "Quantizes thresholds to Q8/uint32"
+
+EdgeModel ==> ACL_Stream : "24-Byte Binary Stream\n(100% Alerts + 1:K Shadow Samples)"
+ACL_Stream - -> SupModel : "Validated Domain Events"
+
+SupModel - -> MLOpsModel : "[U -> D] Customer-Supplier\nFeeds Verified FP Overrides &\nUnmasked FN Discrepancies"
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 25.0.5.1+2-1-26.10.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
