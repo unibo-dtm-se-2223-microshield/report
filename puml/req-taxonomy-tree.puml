@@ -32,31 +32,35 @@ skinparam arrow {
 }
 
 package "Strategic DTM Drivers (Business Goals)" as BG {
-    rectangle "BG-01: Brownfield Legacy Retrofitting\n(Zero Hardware CapEx Replacement)" as BG1
+    rectangle "BG-01: Brownfield Legacy Retrofitting\n(CapEx Avoidance & Open-Core Adoption)" as BG1
     rectangle "BG-02: Hard Real-Time Safety\n(Zero RTOS Task Starvation)" as BG2
-    rectangle "BG-03: Proactive Evasion Resilience\n(Unmasking Silent False Negatives)" as BG3
-    rectangle "BG-04: European Regulatory Compliance\n(EU CRA & NIS 2 Mandate)" as BG4
+    rectangle "BG-03: Proactive Evasion & Drift Resilience\n(Shadow Auditing & Real Threat Feeds)" as BG3
+    rectangle "BG-04: European Regulatory Compliance\n(EU CRA, NIS 2 & GDPR Alignment)" as BG4
 }
 
-package "Stakeholder User Stories (Epics)" as US {
-    rectangle "Epic A: Embedded Firmware Integration\n(Taddeo Pallaba: US-01 .. US-05)" as USA
-    rectangle "Epic B: SecOps XAI & Shadow Auditing\n(Lentina Gigi: US-06 .. US-10)" as USB
-    rectangle "Epic C: OT Governance & Compliance\n(Zanni Giorgioni: US-11 .. US-15)" as USC
+package "Stakeholder Epics & Vendor Lifecycle" as US {
+    rectangle "Customer Epic A: Embedded Integration\n(Taddeo Pallaba: US-01 .. US-05)" as USA
+    rectangle "Customer Epic B: SecOps & Drift Governance\n(Lentina Gigi: US-06 .. US-10)" as USB
+    rectangle "Customer Epic C: OT Governance & Economics\n(Zanni Giorgioni: US-11 .. US-15)" as USC
+    rectangle "Internal Vendor Lifecycle (Off-Runtime)\n(MicroShield Threat-Intel Ops: VS-01)" as VSO #FEF3C7
 }
 
 package "Formal System Requirements (ISO/IEC/IEEE 29148)" as REQ {
     rectangle "Functional Requirements (FR-01 .. FR-06)\nPrimary Artifact: Core C99 IDS Library\n(Extraction, Tree Inference, Containment)" as FR_CORE
-    rectangle "Functional Requirements (FR-07 .. FR-12)\nAuxiliary Artifact: MLOps & Governance\n(UART Ingestion, Shadow Audit, Drift, UI)" as FR_AUX
+    rectangle "Functional Requirements (FR-07 .. FR-12)\nAuxiliary Artifact: Dashield Host Suite\n(UART Ingestion, Shadow Audit, Drift, UI)" as FR_AUX
+    rectangle "Functional Requirement (FR-13)\nVendor Off-Runtime Threat Consolidation\n(Honeypot GDPR & Anti-Poisoning Gate)" as FR_VEND #FEF3C7
     rectangle "Non-Functional Requirements (NFR-01 .. NFR-08)\nQuality & Operational Invariants\n(WCET, Static RAM, F1-Score, XAI, Uptime)" as NFR
-    rectangle "Implementation Constraints (IR-01 .. IR-05)\nPolitico-Economic & Administrative Mandates\n(ANSI C99, Zero-Deps, Python/Poetry, Datasets)" as IR
+    rectangle "Implementation Constraints (IR-01 .. IR-06)\nTechnical, Legal & Licensing Mandates\n(ANSI C99, Zero-Deps, Python, Apache 2.0)" as IR
 }
 
 BG1 --> USA
 BG1 --> USC
 BG2 --> USA
 BG3 --> USB
+BG3 --> VSO
 BG4 --> USB
 BG4 --> USC
+BG4 --> VSO
 
 USA --> FR_CORE
 USA --> NFR
@@ -69,4 +73,8 @@ USC --> FR_CORE
 USC --> FR_AUX
 USC --> IR
 
+VSO --> FR_VEND
+VSO --> IR
+
 @enduml
+

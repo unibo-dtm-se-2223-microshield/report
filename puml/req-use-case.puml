@@ -10,7 +10,7 @@ skinparam Padding 4
 
 skinparam package {
     BackgroundColor #FFFFFF
-    BorderColor #334155
+    BorderColor #475569
     BorderThickness 1.5
     FontColor #0F172A
     FontSize 12
@@ -37,10 +37,11 @@ skinparam arrow {
     FontSize 10
 }
 
-actor "Taddeo Pallaba\n(Embedded Firmware Eng.)" as Taddeo
-actor "Lentina Gigi\n(IoT SecOps Analyst)" as Lentina
-actor "Zanni Giorgioni\n(CDO & Plant Director)" as Zanni
+actor "Taddeo Pallaba\n(Customer Firmware Eng.)" as Taddeo
+actor "Lentina Gigi\n(Customer SecOps Analyst)" as Lentina
+actor "Zanni Giorgioni\n(Customer CDO / Director)" as Zanni
 actor "Field Network & RTOS\n(Physical Ingress Stream)" as FieldBus
+actor "MicroShield Threat-Intel\nMaintainer (Internal Vendor Ops)" as VendorOps #FEF3C7
 
 package "Primary Boundary: Core Embedded C99 Library (libmicroshield)" as EdgeBoundary {
     usecase "UC-01: Link Zero-Malloc Library\ninto Bare-Metal/RTOS Firmware" as UC1
@@ -51,13 +52,18 @@ package "Primary Boundary: Core Embedded C99 Library (libmicroshield)" as EdgeBo
     usecase "UC-06: Dispatch Out-of-Band Alert\n& Circular Benign Audit Sample" as UC6
 }
 
-package "Auxiliary Boundary: Python MLOps & Fleet Supervision Suite" as HostBoundary {
-    usecase "UC-07: Monitor Live Fleet Alerts\n& XAI Boolean Decision Paths" as UC7
+package "Auxiliary Boundary: Customer Fleet Supervision Suite (Dashield)" as HostBoundary {
+    usecase "UC-07: Monitor Live Fleet Alerts\n& Glass-Box Boolean Paths" as UC7
     usecase "UC-08: Flag False Positive (FP)\n& Override Node Quarantine" as UC8
     usecase "UC-09: Execute Shadow Auditing\nto Unmask Silent False Negatives" as UC9
     usecase "UC-10: Quantify Statistical Drift\n(PSI / K-S) & Retrain Model" as UC10
     usecase "UC-11: Transpile Validated Tree\nto Pure C99 Header Artifact" as UC11
     usecase "UC-12: Export EU CRA & NIS 2\nCompliance & Availability Reports" as UC12
+}
+
+package "Off-Runtime Upstream Boundary: Vendor Internal Threat-Intel Lifecycle" as VendorBoundary #FFFBEB {
+    usecase "UC-13: Operate Isolated Cloud VPS\nLow-Interaction IIoT Honeypot" as UC13
+    usecase "UC-14: Execute GDPR IP Stripping,\nAnti-Poisoning & Class Rebalancing" as UC14
 }
 
 Taddeo --> UC1
@@ -84,4 +90,9 @@ UC10 ..> UC11 : <<include>>
 Zanni --> UC7
 Zanni --> UC12
 
+VendorOps --> UC13
+UC13 ..> UC14 : <<include>>
+UC14 ..> UC10 : <<delivers versioned\nCSV snapshot>>
+
 @enduml
+
