@@ -1,58 +1,58 @@
-@startuml
-skinparam backgroundColor #FFFFFF
-skinparam defaultFontName SansSerif
-skinparam defaultFontSize 11
-skinparam shadowing false
-skinparam rectangle {
-    BackgroundColor #F8FAFC
-    BorderColor #334155
-    FontColor #0F172A
+@startdot
+digraph BinaryFrameLayout {
+  graph [bgcolor="#FFFFFF", pad="0.2", fontname="SansSerif"];
+  node [shape=plaintext, fontname="SansSerif", fontsize=11];
+
+  frame [label=<
+    <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#334155">
+      <TR>
+        <TD COLSPAN="5" BORDER="0" CELLPADDING="8"><B><FONT POINT-SIZE="13" COLOR="#0F172A">MicroShield 24-Byte (192-Bit) Binary Frame Layout - 32-Bit Aligned</FONT></B></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#1E293B" WIDTH="115"><B><FONT COLOR="#FFFFFF">Word / Offset</FONT></B></TD>
+        <TD BGCOLOR="#1E293B" WIDTH="135"><B><FONT COLOR="#FFFFFF">Byte +0 (Bits 0..7)</FONT></B></TD>
+        <TD BGCOLOR="#1E293B" WIDTH="135"><B><FONT COLOR="#FFFFFF">Byte +1 (Bits 8..15)</FONT></B></TD>
+        <TD BGCOLOR="#1E293B" WIDTH="135"><B><FONT COLOR="#FFFFFF">Byte +2 (Bits 16..23)</FONT></B></TD>
+        <TD BGCOLOR="#1E293B" WIDTH="135"><B><FONT COLOR="#FFFFFF">Byte +3 (Bits 24..31)</FONT></B></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#F1F5F9"><B>Word 0</B><BR/><FONT POINT-SIZE="9" COLOR="#475569">0x00 .. 0x03</FONT></TD>
+        <TD COLSPAN="2" BGCOLOR="#DBEAFE"><B>sync_word</B> (uint16_t)<BR/><FONT POINT-SIZE="9" COLOR="#1E3A8A">2B - Magic 0xAA55</FONT></TD>
+        <TD BGCOLOR="#DBEAFE"><B>msg_type</B><BR/><FONT POINT-SIZE="9" COLOR="#1E3A8A">1B (uint8_t)</FONT></TD>
+        <TD BGCOLOR="#DBEAFE"><B>node_id</B><BR/><FONT POINT-SIZE="9" COLOR="#1E3A8A">1B (uint8_t)</FONT></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#F1F5F9"><B>Word 1</B><BR/><FONT POINT-SIZE="9" COLOR="#475569">0x04 .. 0x07</FONT></TD>
+        <TD COLSPAN="4" BGCOLOR="#DBEAFE"><B>seq_ts</B> (uint32_t - 4 Bytes)<BR/><FONT POINT-SIZE="9" COLOR="#1E3A8A">Monotonic Millisecond Timestamp / Sequence Counter</FONT></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#F1F5F9"><B>Word 2</B><BR/><FONT POINT-SIZE="9" COLOR="#475569">0x08 .. 0x0B</FONT></TD>
+        <TD BGCOLOR="#DCFCE7"><B>verdict</B><BR/><FONT POINT-SIZE="9" COLOR="#14532D">1B (uint8_t)</FONT></TD>
+        <TD BGCOLOR="#DCFCE7"><B>fsm_state</B><BR/><FONT POINT-SIZE="9" COLOR="#14532D">1B (uint8_t)</FONT></TD>
+        <TD COLSPAN="2" BGCOLOR="#DCFCE7"><B>rule_id</B> (uint16_t)<BR/><FONT POINT-SIZE="9" COLOR="#14532D">2B - Glass-Box Leaf ID</FONT></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#F1F5F9"><B>Word 3</B><BR/><FONT POINT-SIZE="9" COLOR="#475569">0x0C .. 0x0F</FONT></TD>
+        <TD COLSPAN="4" BGCOLOR="#DCFCE7"><B>feat_iat</B> (uint32_t - 4 Bytes)<BR/><FONT POINT-SIZE="9" COLOR="#14532D">Inter-Arrival Time Delta (iat_delta_us in microseconds)</FONT></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#F1F5F9"><B>Word 4</B><BR/><FONT POINT-SIZE="9" COLOR="#475569">0x10 .. 0x13</FONT></TD>
+        <TD COLSPAN="2" BGCOLOR="#DCFCE7"><B>feat_len</B> (uint16_t)<BR/><FONT POINT-SIZE="9" COLOR="#14532D">2B - Raw Payload Length</FONT></TD>
+        <TD BGCOLOR="#DCFCE7"><B>feat_ent</B><BR/><FONT POINT-SIZE="9" COLOR="#14532D">1B (Q8 Entropy)</FONT></TD>
+        <TD BGCOLOR="#DCFCE7"><B>feat_rate</B><BR/><FONT POINT-SIZE="9" COLOR="#14532D">1B (Pkt Rate)</FONT></TD>
+      </TR>
+      <TR>
+        <TD BGCOLOR="#F1F5F9"><B>Word 5</B><BR/><FONT POINT-SIZE="9" COLOR="#475569">0x14 .. 0x17</FONT></TD>
+        <TD COLSPAN="2" BGCOLOR="#DCFCE7"><B>aux_meta</B> (uint16_t)<BR/><FONT POINT-SIZE="9" COLOR="#14532D">2B - Flags / Boundary / Auth Tag</FONT></TD>
+        <TD COLSPAN="2" BGCOLOR="#FEF3C7"><B>crc16</B> (uint16_t)<BR/><FONT POINT-SIZE="9" COLOR="#78350F">2B - ITU-T CRC-16-CCITT (0x1021)</FONT></TD>
+      </TR>
+      <TR>
+        <TD COLSPAN="5" BORDER="0" CELLPADDING="6">
+          <FONT POINT-SIZE="9" COLOR="#334155"><B>Legend:</B>  Blue = Metadata (8B)  |  Green = Domain Payload (14B)  |  Amber = Integrity Trailer (2B)  |  Total = 24B (0 padding)</FONT>
+        </TD>
+      </TR>
+    </TABLE>
+  >];
 }
+@enddot
 
-title MicroShield 24-Byte Binary Frame Layout (32-bit Word Aligned)
-
-rectangle "Word 0 (Offset 0x00-0x03)" as W0 {
-    [sync_word (0xAA55)\n2B] as f1 #E2E8F0
-    [msg_type\n1B] as f2 #CBD5E1
-    [node_id\n1B] as f3 #CBD5E1
-}
-
-rectangle "Word 1 (Offset 0x04-0x07)" as W1 {
-    [seq_ts (Monotonic Timestamp / Counter)\n4 Bytes] as f4 #FEF3C7
-}
-
-rectangle "Word 2 (Offset 0x08-0x0B)" as W2 {
-    [verdict\n1B] as f5 #FEE2E2
-    [fsm_state\n1B] as f6 #FEE2E2
-    [rule_id\n2B] as f7 #FEF3C7
-}
-
-rectangle "Word 3 (Offset 0x0C-0x0F)" as W3 {
-    [feat_iat (Inter-Arrival Delta us)\n4 Bytes] as f8 #ECFDF5
-}
-
-rectangle "Word 4 (Offset 0x10-0x13)" as W4 {
-    [feat_len\n2B] as f9 #ECFDF5
-    [feat_ent\n1B] as f10 #ECFDF5
-    [feat_rate\n1B] as f11 #ECFDF5
-}
-
-rectangle "Word 5 (Offset 0x14-0x17)" as W5 {
-    [aux_meta\n2B] as f12 #F1F5F9
-    [crc16\n2B] as f13 #DCFCE7
-}
-
-W0 -[hidden]-> W1
-W1 -[hidden]-> W2
-W2 -[hidden]-> W3
-W3 -[hidden]-> W4
-W4 -[hidden]-> W5
-
-legend right
-  **Design Guarantees:**
-  * Exact Size: 24 Bytes (Multiple of 4 & 8)
-  * Alignment: 32-bit Natural Word Alignment
-  * Checksum: ITU-T CRC-16-CCITT (0x1021)
-end legend
-
-@enduml

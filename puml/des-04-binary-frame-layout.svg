@@ -1,102 +1,120 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="939px" preserveAspectRatio="none" style="width:952px;height:939px;" version="1.1" viewBox="0 0 952 939" width="952px" zoomAndPan="magnify"><defs/><g><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="330" x="310" y="11.7589">MicroShield 24-Byte Binary Frame Layout (32-bit Word Aligned)</text><!--MD5=[b60fc3912aefa8e4be80a8db976aff5c]
-cluster W0--><rect fill="#F8FAFC" height="229.92" style="stroke: #334155; stroke-width: 1.5;" width="294" x="377" y="47.2019"/><text fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="139" x="454.5" y="60.9608">Word 0 (Offset 0x00-0x03)</text><!--MD5=[c544d1c82476dd398d70c424a3dab114]
-cluster W1--><rect fill="#F8FAFC" height="114.96" style="stroke: #334155; stroke-width: 1.5;" width="298" x="39" y="162.1619"/><text fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="139" x="118.5" y="175.9208">Word 1 (Offset 0x04-0x07)</text><!--MD5=[ad12b243f964b0032e8e5fae45dee4d1]
-cluster W2--><rect fill="#F8FAFC" height="229.93" style="stroke: #334155; stroke-width: 1.5;" width="227" x="30" y="317.1219"/><text fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="140" x="73.5" y="330.8808">Word 2 (Offset 0x08-0x0B)</text><!--MD5=[e35fc9581d62772a5655326e8568dc97]
-cluster W3--><rect fill="#F8FAFC" height="114.96" style="stroke: #334155; stroke-width: 1.5;" width="244" x="297" y="432.0919"/><text fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="140" x="349" y="445.8508">Word 3 (Offset 0x0C-0x0F)</text><!--MD5=[352dccdf178537195c3b763d6691ab77]
-cluster W4--><rect fill="#F8FAFC" height="229.93" style="stroke: #334155; stroke-width: 1.5;" width="224" x="424" y="587.0519"/><text fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="139" x="466.5" y="600.8108">Word 4 (Offset 0x10-0x13)</text><!--MD5=[9ee16521742930e0bbf5104cfb01a9f2]
-cluster W5--><rect fill="#F8FAFC" height="114.96" style="stroke: #334155; stroke-width: 1.5;" width="220" x="688" y="702.0219"/><text fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="139" x="728.5" y="715.7808">Word 5 (Offset 0x14-0x17)</text><!--MD5=[50bff64abf064dc6b3b7a3674723fb01]
-entity f1--><rect fill="#E2E8F0" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="123" x="524.5" y="88.2019"/><rect fill="#E2E8F0" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="519.5" y="93.2019"/><rect fill="#E2E8F0" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="519.5" y="128.1657"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="103" x="534.5" y="109.9608">sync_word (0xAA55)</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="534.5" y="124.9427">2B</text><!--MD5=[14b204a2d365da347d4e5216c4632307]
-entity f2--><rect fill="#CBD5E1" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="70" x="420" y="88.2019"/><rect fill="#CBD5E1" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="415" y="93.2019"/><rect fill="#CBD5E1" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="415" y="128.1657"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="50" x="430" y="109.9608">msg_type</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="430" y="124.9427">1B</text><!--MD5=[f7e6953e2419ccd112d4caf0426b59c9]
-entity f3--><rect fill="#CBD5E1" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="62" x="555" y="203.1619"/><rect fill="#CBD5E1" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="550" y="208.1619"/><rect fill="#CBD5E1" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="550" y="243.1257"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="42" x="565" y="224.9208">node_id</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="565" y="239.9027">1B</text><!--MD5=[fa6ec8e0f347257fcbdd931aa60175fb]
-entity f4--><rect fill="#FEF3C7" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="231" x="62.5" y="203.1619"/><rect fill="#FEF3C7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="57.5" y="208.1619"/><rect fill="#FEF3C7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="57.5" y="243.1257"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="211" x="72.5" y="224.9208">seq_ts (Monotonic Timestamp / Counter)</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="37" x="72.5" y="239.9027">4 Bytes</text><!--MD5=[30b5f72c5aa3b5233148d0a68e2b05df]
-entity f5--><rect fill="#FEE2E2" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="56" x="54" y="358.1219"/><rect fill="#FEE2E2" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="49" y="363.1219"/><rect fill="#FEE2E2" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="49" y="398.0857"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="36" x="64" y="379.8808">verdict</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="64" y="394.8627">1B</text><!--MD5=[076a262e84a6a671fddacec33a86f131]
-entity f6--><rect fill="#FEE2E2" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="69" x="144.5" y="358.1219"/><rect fill="#FEE2E2" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="139.5" y="363.1219"/><rect fill="#FEE2E2" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="139.5" y="398.0857"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="49" x="154.5" y="379.8808">fsm_state</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="154.5" y="394.8627">1B</text><!--MD5=[00cad513f10ad161176a1afcee13fa4f]
-entity f7--><rect fill="#FEF3C7" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="56" x="54" y="473.0919"/><rect fill="#FEF3C7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="49" y="478.0919"/><rect fill="#FEF3C7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="49" y="513.0557"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="36" x="64" y="494.8508">rule_id</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="64" y="509.8327">2B</text><!--MD5=[caa85564afe8acacf8694eb02f2d5581]
-entity f8--><rect fill="#ECFDF5" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="177" x="320.5" y="473.0919"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="315.5" y="478.0919"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="315.5" y="513.0557"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="157" x="330.5" y="494.8508">feat_iat (Inter-Arrival Delta us)</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="37" x="330.5" y="509.8327">4 Bytes</text><!--MD5=[cbc78110a719a4d117294f95480cac25]
-entity f9--><rect fill="#ECFDF5" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="61" x="447.5" y="628.0519"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="442.5" y="633.0519"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="442.5" y="668.0157"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="41" x="457.5" y="649.8108">feat_len</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="457.5" y="664.7927">2B</text><!--MD5=[9d9d0fda582470778232c04577f22967]
-entity f10--><rect fill="#ECFDF5" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="62" x="543" y="628.0519"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="538" y="633.0519"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="538" y="668.0157"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="42" x="553" y="649.8108">feat_ent</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="553" y="664.7927">1B</text><!--MD5=[b0e96912ddbfb18b99a04bb0670f40bb]
-entity f11--><rect fill="#ECFDF5" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="66" x="448" y="743.0219"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="443" y="748.0219"/><rect fill="#ECFDF5" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="443" y="782.9857"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="46" x="458" y="764.7808">feat_rate</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="458" y="779.7627">1B</text><!--MD5=[e0b9614662a650e2d2cdb1870c49cf4a]
-entity f12--><rect fill="#F1F5F9" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="70" x="712" y="743.0219"/><rect fill="#F1F5F9" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="707" y="748.0219"/><rect fill="#F1F5F9" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="707" y="782.9857"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="50" x="722" y="764.7808">aux_meta</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="722" y="779.7627">2B</text><!--MD5=[a574ca19982a3aed350131c19621d3cc]
-entity f13--><rect fill="#DCFCE7" height="49.9638" style="stroke: #A80036; stroke-width: 1.5;" width="47" x="817.5" y="743.0219"/><rect fill="#DCFCE7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="812.5" y="748.0219"/><rect fill="#DCFCE7" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="812.5" y="782.9857"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="27" x="827.5" y="764.7808">crc16</text><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="13" x="827.5" y="779.7627">2B</text><!--MD5=[30ee9f6bb354d6822c5d66ec7bf44302]
-link W0 to W1--><!--MD5=[2aa6e74f1c0037b71396d9a92c0049ad]
-link W1 to W2--><!--MD5=[0236886ed49789c9a3d47bba49c12e47]
-link W2 to W3--><!--MD5=[1e6c469c19b15a6f27e64e489a0c264c]
-link W3 to W4--><!--MD5=[af42767ab8b613b58569c4305774a38f]
-link W4 to W5--><!--MD5=[1e7bb84c17c219681c632cc3a6268446]
-link f1 to f2--><!--MD5=[d290f992c7647551231bd5e6423d8e37]
-link f1 to f3--><!--MD5=[2bbe2d45ded278942d3c439dc3d522cd]
-link f5 to f6--><!--MD5=[3f184dcab881f250cc4db91f08705ee2]
-link f5 to f7--><!--MD5=[ecb61c68aca0f331dcc50fd0680e4835]
-link f9 to f10--><!--MD5=[e1e44570a4eb80edbec2cfd95ae5501f]
-link f9 to f11--><!--MD5=[81c983e70d1f94b2884917bd50a35c24]
-link f2 to f5--><!--MD5=[3a8a58a1ba0c5492c283a6d8f7b22092]
-link f3 to f9--><rect fill="#DDDDDD" height="69.9276" rx="5" ry="5" style="stroke: #000000; stroke-width: 1.0;" width="243" x="698" y="858.9819"/><text fill="#000000" font-family="sans-serif" font-size="11" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="108" x="704" y="875.7408">Design Guarantees:</text><ellipse cx="709.5" cy="886.4457" fill="#000000" rx="2.5" ry="2.5" style="stroke: #000000; stroke-width: 0.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="194" x="714" y="890.7227">Exact Size: 24 Bytes (Multiple of 4 &amp; 8)</text><ellipse cx="709.5" cy="901.4276" fill="#000000" rx="2.5" ry="2.5" style="stroke: #000000; stroke-width: 0.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="221" x="714" y="905.7046">Alignment: 32-bit Natural Word Alignment</text><ellipse cx="709.5" cy="916.4094" fill="#000000" rx="2.5" ry="2.5" style="stroke: #000000; stroke-width: 0.0;"/><text fill="#000000" font-family="sans-serif" font-size="11" lengthAdjust="spacingAndGlyphs" textLength="206" x="714" y="920.6865">Checksum: ITU-T CRC-16-CCITT (0x1021)</text><!--MD5=[81a3296c9cd886abdfc0fdf0f39c7b9a]
-@startuml
-skinparam backgroundColor #FFFFFF
-skinparam defaultFontName SansSerif
-skinparam defaultFontSize 11
-skinparam shadowing false
-skinparam rectangle {
-    BackgroundColor #F8FAFC
-    BorderColor #334155
-    FontColor #0F172A
-}
-
-title MicroShield 24-Byte Binary Frame Layout (32-bit Word Aligned)
-
-rectangle "Word 0 (Offset 0x00-0x03)" as W0 {
-    [sync_word (0xAA55)\n2B] as f1 #E2E8F0
-    [msg_type\n1B] as f2 #CBD5E1
-    [node_id\n1B] as f3 #CBD5E1
-}
-
-rectangle "Word 1 (Offset 0x04-0x07)" as W1 {
-    [seq_ts (Monotonic Timestamp / Counter)\n4 Bytes] as f4 #FEF3C7
-}
-
-rectangle "Word 2 (Offset 0x08-0x0B)" as W2 {
-    [verdict\n1B] as f5 #FEE2E2
-    [fsm_state\n1B] as f6 #FEE2E2
-    [rule_id\n2B] as f7 #FEF3C7
-}
-
-rectangle "Word 3 (Offset 0x0C-0x0F)" as W3 {
-    [feat_iat (Inter-Arrival Delta us)\n4 Bytes] as f8 #ECFDF5
-}
-
-rectangle "Word 4 (Offset 0x10-0x13)" as W4 {
-    [feat_len\n2B] as f9 #ECFDF5
-    [feat_ent\n1B] as f10 #ECFDF5
-    [feat_rate\n1B] as f11 #ECFDF5
-}
-
-rectangle "Word 5 (Offset 0x14-0x17)" as W5 {
-    [aux_meta\n2B] as f12 #F1F5F9
-    [crc16\n2B] as f13 #DCFCE7
-}
-
-W0 -[hidden]-> W1
-W1 -[hidden]-> W2
-W2 -[hidden]-> W3
-W3 -[hidden]-> W4
-W4 -[hidden]-> W5
-
-legend right
-  **Design Guarantees:**
-  * Exact Size: 24 Bytes (Multiple of 4 & 8)
-  * Alignment: 32-bit Natural Word Alignment
-  * Checksum: ITU-T CRC-16-CCITT (0x1021)
-end legend
-
-@enduml
-
-PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
-(GPL source distribution)
-Java Runtime: OpenJDK Runtime Environment
-JVM: OpenJDK 64-Bit Server VM
-Java Version: 25.0.4.1+1-1-26.04.4-Ubuntu
-Operating System: Linux
-Default Encoding: UTF-8
-Language: en
-Country: US
---></g></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: BinaryFrameLayout Pages: 1 -->
+<svg width="700pt" height="347pt"
+ viewBox="0.00 0.00 700.00 347.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 332.65)">
+<title>BinaryFrameLayout</title>
+<polygon fill="#ffffff" stroke="none" points="-14.4,14.4 -14.4,-332.65 685.4,-332.65 685.4,14.4 -14.4,14.4"/>
+<!-- frame -->
+<g id="node1" class="node">
+<title>frame</title>
+<text xml:space="preserve" text-anchor="start" x="120.62" y="-294.9" font-family="SansSerif" font-weight="bold" font-size="13.00" fill="#0f172a">MicroShield 24&#45;Byte (192&#45;Bit) Binary Frame Layout &#45; 32&#45;Bit Aligned</text>
+<polygon fill="#1e293b" stroke="none" points="8,-247.75 8,-279.5 123,-279.5 123,-247.75 8,-247.75"/>
+<polygon fill="none" stroke="#334155" points="8,-247.75 8,-279.5 123,-279.5 123,-247.75 8,-247.75"/>
+<text xml:space="preserve" text-anchor="start" x="29.12" y="-262.05" font-family="SansSerif" font-weight="bold" font-size="11.00" fill="#ffffff">Word / Offset</text>
+<polygon fill="#1e293b" stroke="none" points="123,-247.75 123,-279.5 258,-279.5 258,-247.75 123,-247.75"/>
+<polygon fill="none" stroke="#334155" points="123,-247.75 123,-279.5 258,-279.5 258,-247.75 123,-247.75"/>
+<text xml:space="preserve" text-anchor="start" x="144.75" y="-262.05" font-family="SansSerif" font-weight="bold" font-size="11.00" fill="#ffffff">Byte +0 (Bits 0..7)</text>
+<polygon fill="#1e293b" stroke="none" points="258,-247.75 258,-279.5 393,-279.5 393,-247.75 258,-247.75"/>
+<polygon fill="none" stroke="#334155" points="258,-247.75 258,-279.5 393,-279.5 393,-247.75 258,-247.75"/>
+<text xml:space="preserve" text-anchor="start" x="276.75" y="-262.05" font-family="SansSerif" font-weight="bold" font-size="11.00" fill="#ffffff">Byte +1 (Bits 8..15)</text>
+<polygon fill="#1e293b" stroke="none" points="393,-247.75 393,-279.5 528,-279.5 528,-247.75 393,-247.75"/>
+<polygon fill="none" stroke="#334155" points="393,-247.75 393,-279.5 528,-279.5 528,-247.75 393,-247.75"/>
+<text xml:space="preserve" text-anchor="start" x="408.75" y="-262.05" font-family="SansSerif" font-weight="bold" font-size="11.00" fill="#ffffff">Byte +2 (Bits 16..23)</text>
+<polygon fill="#1e293b" stroke="none" points="528,-247.75 528,-279.5 663,-279.5 663,-247.75 528,-247.75"/>
+<polygon fill="none" stroke="#334155" points="528,-247.75 528,-279.5 663,-279.5 663,-247.75 528,-247.75"/>
+<text xml:space="preserve" text-anchor="start" x="543.75" y="-262.05" font-family="SansSerif" font-weight="bold" font-size="11.00" fill="#ffffff">Byte +3 (Bits 24..31)</text>
+<polygon fill="#f1f5f9" stroke="none" points="8,-211.75 8,-247.75 123,-247.75 123,-211.75 8,-211.75"/>
+<polygon fill="none" stroke="#334155" points="8,-211.75 8,-247.75 123,-247.75 123,-211.75 8,-211.75"/>
+<text xml:space="preserve" text-anchor="start" x="46.75" y="-230.3" font-family="SansSerif" font-weight="bold" font-size="11.00">Word 0</text>
+<text xml:space="preserve" text-anchor="start" x="40.75" y="-221.2" font-family="SansSerif" font-size="9.00" fill="#475569">0x00 .. 0x03</text>
+<polygon fill="#dbeafe" stroke="none" points="123,-211.75 123,-247.75 393,-247.75 393,-211.75 123,-211.75"/>
+<polygon fill="none" stroke="#334155" points="123,-211.75 123,-247.75 393,-247.75 393,-211.75 123,-211.75"/>
+<text xml:space="preserve" text-anchor="start" x="204.38" y="-230.3" font-family="SansSerif" font-weight="bold" font-size="11.00">sync_word</text>
+<text xml:space="preserve" text-anchor="start" x="261.38" y="-230.3" font-family="SansSerif" font-size="11.00"> (uint16_t)</text>
+<text xml:space="preserve" text-anchor="start" x="218.62" y="-221.2" font-family="SansSerif" font-size="9.00" fill="#1e3a8a">2B &#45; Magic 0xAA55</text>
+<polygon fill="#dbeafe" stroke="none" points="393,-211.75 393,-247.75 528,-247.75 528,-211.75 393,-211.75"/>
+<polygon fill="none" stroke="#334155" points="393,-211.75 393,-247.75 528,-247.75 528,-211.75 393,-211.75"/>
+<text xml:space="preserve" text-anchor="start" x="435" y="-230.3" font-family="SansSerif" font-weight="bold" font-size="11.00">msg_type</text>
+<text xml:space="preserve" text-anchor="start" x="436.88" y="-221.2" font-family="SansSerif" font-size="9.00" fill="#1e3a8a">1B (uint8_t)</text>
+<polygon fill="#dbeafe" stroke="none" points="528,-211.75 528,-247.75 663,-247.75 663,-211.75 528,-211.75"/>
+<polygon fill="none" stroke="#334155" points="528,-211.75 528,-247.75 663,-247.75 663,-211.75 528,-211.75"/>
+<text xml:space="preserve" text-anchor="start" x="574.5" y="-230.3" font-family="SansSerif" font-weight="bold" font-size="11.00">node_id</text>
+<text xml:space="preserve" text-anchor="start" x="571.88" y="-221.2" font-family="SansSerif" font-size="9.00" fill="#1e3a8a">1B (uint8_t)</text>
+<polygon fill="#f1f5f9" stroke="none" points="8,-175.75 8,-211.75 123,-211.75 123,-175.75 8,-175.75"/>
+<polygon fill="none" stroke="#334155" points="8,-175.75 8,-211.75 123,-211.75 123,-175.75 8,-175.75"/>
+<text xml:space="preserve" text-anchor="start" x="46.75" y="-194.3" font-family="SansSerif" font-weight="bold" font-size="11.00">Word 1</text>
+<text xml:space="preserve" text-anchor="start" x="40.75" y="-185.2" font-family="SansSerif" font-size="9.00" fill="#475569">0x04 .. 0x07</text>
+<polygon fill="#dbeafe" stroke="none" points="123,-175.75 123,-211.75 663,-211.75 663,-175.75 123,-175.75"/>
+<polygon fill="none" stroke="#334155" points="123,-175.75 123,-211.75 663,-211.75 663,-175.75 123,-175.75"/>
+<text xml:space="preserve" text-anchor="start" x="328.12" y="-194.3" font-family="SansSerif" font-weight="bold" font-size="11.00">seq_ts</text>
+<text xml:space="preserve" text-anchor="start" x="361.12" y="-194.3" font-family="SansSerif" font-size="11.00"> (uint32_t &#45; 4 Bytes)</text>
+<text xml:space="preserve" text-anchor="start" x="279" y="-185.2" font-family="SansSerif" font-size="9.00" fill="#1e3a8a">Monotonic Millisecond Timestamp / Sequence Counter</text>
+<polygon fill="#f1f5f9" stroke="none" points="8,-139.75 8,-175.75 123,-175.75 123,-139.75 8,-139.75"/>
+<polygon fill="none" stroke="#334155" points="8,-139.75 8,-175.75 123,-175.75 123,-139.75 8,-139.75"/>
+<text xml:space="preserve" text-anchor="start" x="46.75" y="-158.3" font-family="SansSerif" font-weight="bold" font-size="11.00">Word 2</text>
+<text xml:space="preserve" text-anchor="start" x="40.38" y="-149.2" font-family="SansSerif" font-size="9.00" fill="#475569">0x08 .. 0x0B</text>
+<polygon fill="#dcfce7" stroke="none" points="123,-139.75 123,-175.75 258,-175.75 258,-139.75 123,-139.75"/>
+<polygon fill="none" stroke="#334155" points="123,-139.75 123,-175.75 258,-175.75 258,-139.75 123,-139.75"/>
+<text xml:space="preserve" text-anchor="start" x="171.75" y="-158.3" font-family="SansSerif" font-weight="bold" font-size="11.00">verdict</text>
+<text xml:space="preserve" text-anchor="start" x="166.88" y="-149.2" font-family="SansSerif" font-size="9.00" fill="#14532d">1B (uint8_t)</text>
+<polygon fill="#dcfce7" stroke="none" points="258,-139.75 258,-175.75 393,-175.75 393,-139.75 258,-139.75"/>
+<polygon fill="none" stroke="#334155" points="258,-139.75 258,-175.75 393,-175.75 393,-139.75 258,-139.75"/>
+<text xml:space="preserve" text-anchor="start" x="299.25" y="-158.3" font-family="SansSerif" font-weight="bold" font-size="11.00">fsm_state</text>
+<text xml:space="preserve" text-anchor="start" x="301.88" y="-149.2" font-family="SansSerif" font-size="9.00" fill="#14532d">1B (uint8_t)</text>
+<polygon fill="#dcfce7" stroke="none" points="393,-139.75 393,-175.75 663,-175.75 663,-139.75 393,-139.75"/>
+<polygon fill="none" stroke="#334155" points="393,-139.75 393,-175.75 663,-175.75 663,-139.75 393,-139.75"/>
+<text xml:space="preserve" text-anchor="start" x="484.5" y="-158.3" font-family="SansSerif" font-weight="bold" font-size="11.00">rule_id</text>
+<text xml:space="preserve" text-anchor="start" x="521.25" y="-158.3" font-family="SansSerif" font-size="11.00"> (uint16_t)</text>
+<text xml:space="preserve" text-anchor="start" x="481.5" y="-149.2" font-family="SansSerif" font-size="9.00" fill="#14532d">2B &#45; Glass&#45;Box Leaf ID</text>
+<polygon fill="#f1f5f9" stroke="none" points="8,-103.75 8,-139.75 123,-139.75 123,-103.75 8,-103.75"/>
+<polygon fill="none" stroke="#334155" points="8,-103.75 8,-139.75 123,-139.75 123,-103.75 8,-103.75"/>
+<text xml:space="preserve" text-anchor="start" x="46.75" y="-122.3" font-family="SansSerif" font-weight="bold" font-size="11.00">Word 3</text>
+<text xml:space="preserve" text-anchor="start" x="40.75" y="-113.2" font-family="SansSerif" font-size="9.00" fill="#475569">0x0C .. 0x0F</text>
+<polygon fill="#dcfce7" stroke="none" points="123,-103.75 123,-139.75 663,-139.75 663,-103.75 123,-103.75"/>
+<polygon fill="none" stroke="#334155" points="123,-103.75 123,-139.75 663,-139.75 663,-103.75 123,-103.75"/>
+<text xml:space="preserve" text-anchor="start" x="324" y="-122.3" font-family="SansSerif" font-weight="bold" font-size="11.00">feat_iat</text>
+<text xml:space="preserve" text-anchor="start" x="365.25" y="-122.3" font-family="SansSerif" font-size="11.00"> (uint32_t &#45; 4 Bytes)</text>
+<text xml:space="preserve" text-anchor="start" x="279.75" y="-113.2" font-family="SansSerif" font-size="9.00" fill="#14532d">Inter&#45;Arrival Time Delta (iat_delta_us in microseconds)</text>
+<polygon fill="#f1f5f9" stroke="none" points="8,-67.75 8,-103.75 123,-103.75 123,-67.75 8,-67.75"/>
+<polygon fill="none" stroke="#334155" points="8,-67.75 8,-103.75 123,-103.75 123,-67.75 8,-67.75"/>
+<text xml:space="preserve" text-anchor="start" x="46.75" y="-86.3" font-family="SansSerif" font-weight="bold" font-size="11.00">Word 4</text>
+<text xml:space="preserve" text-anchor="start" x="40.75" y="-77.2" font-family="SansSerif" font-size="9.00" fill="#475569">0x10 .. 0x13</text>
+<polygon fill="#dcfce7" stroke="none" points="123,-67.75 123,-103.75 393,-103.75 393,-67.75 123,-67.75"/>
+<polygon fill="none" stroke="#334155" points="123,-67.75 123,-103.75 393,-103.75 393,-67.75 123,-67.75"/>
+<text xml:space="preserve" text-anchor="start" x="210.75" y="-86.3" font-family="SansSerif" font-weight="bold" font-size="11.00">feat_len</text>
+<text xml:space="preserve" text-anchor="start" x="255" y="-86.3" font-family="SansSerif" font-size="11.00"> (uint16_t)</text>
+<text xml:space="preserve" text-anchor="start" x="207" y="-77.2" font-family="SansSerif" font-size="9.00" fill="#14532d">2B &#45; Raw Payload Length</text>
+<polygon fill="#dcfce7" stroke="none" points="393,-67.75 393,-103.75 528,-103.75 528,-67.75 393,-67.75"/>
+<polygon fill="none" stroke="#334155" points="393,-67.75 393,-103.75 528,-103.75 528,-67.75 393,-67.75"/>
+<text xml:space="preserve" text-anchor="start" x="437.62" y="-86.3" font-family="SansSerif" font-weight="bold" font-size="11.00">feat_ent</text>
+<text xml:space="preserve" text-anchor="start" x="427.5" y="-77.2" font-family="SansSerif" font-size="9.00" fill="#14532d">1B (Q8 Entropy)</text>
+<polygon fill="#dcfce7" stroke="none" points="528,-67.75 528,-103.75 663,-103.75 663,-67.75 528,-67.75"/>
+<polygon fill="none" stroke="#334155" points="528,-67.75 528,-103.75 663,-103.75 663,-67.75 528,-67.75"/>
+<text xml:space="preserve" text-anchor="start" x="570.75" y="-86.3" font-family="SansSerif" font-weight="bold" font-size="11.00">feat_rate</text>
+<text xml:space="preserve" text-anchor="start" x="568.88" y="-77.2" font-family="SansSerif" font-size="9.00" fill="#14532d">1B (Pkt Rate)</text>
+<polygon fill="#f1f5f9" stroke="none" points="8,-31.75 8,-67.75 123,-67.75 123,-31.75 8,-31.75"/>
+<polygon fill="none" stroke="#334155" points="8,-31.75 8,-67.75 123,-67.75 123,-31.75 8,-31.75"/>
+<text xml:space="preserve" text-anchor="start" x="46.75" y="-50.3" font-family="SansSerif" font-weight="bold" font-size="11.00">Word 5</text>
+<text xml:space="preserve" text-anchor="start" x="40.75" y="-41.2" font-family="SansSerif" font-size="9.00" fill="#475569">0x14 .. 0x17</text>
+<polygon fill="#dcfce7" stroke="none" points="123,-31.75 123,-67.75 393,-67.75 393,-31.75 123,-31.75"/>
+<polygon fill="none" stroke="#334155" points="123,-31.75 123,-67.75 393,-67.75 393,-31.75 123,-31.75"/>
+<text xml:space="preserve" text-anchor="start" x="206.25" y="-50.3" font-family="SansSerif" font-weight="bold" font-size="11.00">aux_meta</text>
+<text xml:space="preserve" text-anchor="start" x="259.5" y="-50.3" font-family="SansSerif" font-size="11.00"> (uint16_t)</text>
+<text xml:space="preserve" text-anchor="start" x="191.62" y="-41.2" font-family="SansSerif" font-size="9.00" fill="#14532d">2B &#45; Flags / Boundary / Auth Tag</text>
+<polygon fill="#fef3c7" stroke="none" points="393,-31.75 393,-67.75 663,-67.75 663,-31.75 393,-31.75"/>
+<polygon fill="none" stroke="#334155" points="393,-31.75 393,-67.75 663,-67.75 663,-31.75 393,-31.75"/>
+<text xml:space="preserve" text-anchor="start" x="488.62" y="-50.3" font-family="SansSerif" font-weight="bold" font-size="11.00">crc16</text>
+<text xml:space="preserve" text-anchor="start" x="517.12" y="-50.3" font-family="SansSerif" font-size="11.00"> (uint16_t)</text>
+<text xml:space="preserve" text-anchor="start" x="457.5" y="-41.2" font-family="SansSerif" font-size="9.00" fill="#78350f">2B &#45; ITU&#45;T CRC&#45;16&#45;CCITT (0x1021)</text>
+<text xml:space="preserve" text-anchor="start" x="49" y="-16.3" font-family="SansSerif" font-size="11.00"> &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+<text xml:space="preserve" text-anchor="start" x="79" y="-16.3" font-family="SansSerif" font-weight="bold" font-size="9.00" fill="#334155">Legend:</text>
+<text xml:space="preserve" text-anchor="start" x="115" y="-16.3" font-family="SansSerif" font-size="9.00" fill="#334155"> &#160;Blue = Metadata (8B) &#160;| &#160;Green = Domain Payload (14B) &#160;| &#160;Amber = Integrity Trailer (2B) &#160;| &#160;Total = 24B (0 padding)</text>
+<text xml:space="preserve" text-anchor="start" x="598" y="-16.3" font-family="SansSerif" font-size="11.00"> &#160;&#160;&#160;&#160;&#160;&#160;&#160;</text>
+</g>
+</g>
+</svg>

@@ -358,35 +358,29 @@ To prevent the architectural entanglement common in monolithic data-science scri
 
 ```text
 dashield/
-├── __init__.py                   # Package metadata & semantic version (__version__)
-├── domain/                       # Innermost Hexagon: Zero external library dependencies
-│   ├── __init__.py
-│   ├── exceptions.py             # Custom domain exception hierarchy (DashieldError, ...)
-│   ├── models.py                 # TelemetryEvent (Value Object), AnomalyIncident (Aggregate Root)
-│   ├── shared_kernel.py          # 8-Feature schema, 24B binary layout constants & enums
-│   └── utils.py                  # StatisticalAndCryptoUtils (@staticmethod CRC-16, Q8 Entropy, PSI)
-├── ports/                        # Abstract Interfaces (Python ABCs)
-│   ├── __init__.py
-│   ├── observer.py               # TelemetryObserver (ABC for event-driven consumers)
-│   └── transport.py              # TelemetryTransportPort (ABC for physical/virtual links)
-├── adapters/                     # Outermost Infrastructure & Anti-Corruption Implementations
-│   ├── __init__.py
-│   ├── acl_stream.py             # BinaryStreamACLAdapter (0xAA55 sync & CRC-16 unpacker)
-│   ├── acl_vendor_snapshot.py    # VendorSnapshotValidator (FR-13 GDPR, anti-poisoning & balance)
-│   ├── repository_sqlite.py      # SQLiteWALRepository (Event Sourcing + CQRS persistence)
-│   └── transports.py             # PhysicalUartTransport, VirtualTcpTransport, NativeC99FfiTransport
-├── services/                     # Application & MLOps Core Orchestration
-│   ├── __init__.py
-│   ├── drift_shadow.py           # ShadowAuditVerifierService (Unconstrained CART & Readiness Gauge)
-│   ├── eda_fusion.py             # MultiCorpusEDAEngine (Multi-source harmonization & EDA)
-│   ├── facade.py                 # DashieldOrchestratorFacade (Unified entry point for UI/CLI)
-│   └── transpiler.py             # C99TreeTranspilerFactory (CART D<=8 & Apache 2.0 C99 builder)
-└── ui/                           # Stateful Object-Oriented MVC Presentation Layer
-    ├── __init__.py
-    ├── base_view.py              # DashboardTabView (Abstract Template Method base class)
-    └── tabs.py                   # 5 Concrete Tab View subclasses + Global Readiness Header
+├── __init__.py                 # Package metadata & version
+├── domain/                     # Core domain (zero ext. deps)
+│   ├── exceptions.py           # Custom DashieldError hierarchy
+│   ├── models.py               # TelemetryEvent & Incident
+│   ├── shared_kernel.py        # 8-feature Q8 & 24B contract
+│   └── utils.py                # Static CRC-16, entropy & PSI
+├── ports/                      # Abstract ports (Python ABCs)
+│   ├── observer.py             # TelemetryObserver interface
+│   └── transport.py            # TelemetryTransportPort ABC
+├── adapters/                   # Infrastructure & ACL layer
+│   ├── acl_stream.py           # 0xAA55 sync & CRC-16 ACL
+│   ├── acl_vendor_snapshot.py  # FR-13 GDPR & anti-poisoning
+│   ├── repository_sqlite.py    # SQLite WAL Event Sourcing
+│   └── transports.py           # UART, TCP & C99 FFI adapters
+├── services/                   # Application & MLOps core
+│   ├── drift_shadow.py         # Unconstrained CART & PSI
+│   ├── eda_fusion.py           # Multi-corpus EDA engine
+│   ├── facade.py               # DashieldOrchestratorFacade
+│   └── transpiler.py           # CART D<=8 -> Apache 2.0 C99
+└── ui/                         # 5-Tab stateful MVC layer
+    ├── base_view.py            # DashboardTabView template ABC
+    └── tabs.py                 # 5 concrete tabs + header
 ```
-
 ---
 
 ### 3.5.2 Object-Oriented Design Principles, Visibility Encapsulation & Class Hierarchy
