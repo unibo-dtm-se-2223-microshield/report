@@ -35,7 +35,7 @@ package "Tier 1: Constrained Edge Node (Event-Driven Pipelined C99 Architecture)
     component "Physical Network / ISR Ingress\n(UART / SPI / Ethernet MAC)" as NetIngress
     component "Empirical Stress Harness (See Appendix A)\n(Idle vs. Concurrent Load Profiler)" as StressGen
 
-    package "libmicroshield (ANSI C99 Static Library - Zero Malloc)" as CoreLib {
+    package "libmicroshield (ANSI C99 Static Library - Zero Malloc - Apache 2.0)" as CoreLib {
         component "ms_extract_features()\n[O(1) Sliding Window & Entropy Engine]" as CompExtract
         component "ms_evaluate_tree()\n[O(depth) Glass-Box Node Array Interpreter]" as CompTree
         component "ms_update_fsm()\n[5-State Leaky Bucket & Exp. Backoff FSM]" as CompFSM
@@ -47,13 +47,13 @@ package "Tier 1: Constrained Edge Node (Event-Driven Pipelined C99 Architecture)
     CompExtract --> CompTree : ms_feature_vec_t (12B aligned)
     CompTree --> CompFSM : ms_verdict_t + Glass-Box rule_id
     CompFSM --> NetIngress : hardware action (Allow / Drop / Lockdown RX)
-    CompFSM --> CompCodec : alerts (100%) & boundary benign (1:K)
+    CompFSM --> CompCodec : alerts (all) & boundary benign (1:K)
 }
 
 package "Tier 2: Dashield Fleet Orchestrator (Unified Python Hexagonal OOP Architecture)" as Tier2 {
 
     package "Inbound & Outbound Adapters (Ports & Adapters Layer)" as Adapters {
-        component "TelemetryTransportPort\n<<Strategy Pattern>>\n(PySerial UART / TCP Socket Bridge)" as PortTransport
+        component "TelemetryTransportPort\n<<Strategy Pattern>>\n(PySerial UART / TCP Socket / C99 FFI)" as PortTransport
         component "Dashield 5-Tab Console\n<<MVC View Adapter>>\n(Stateful OOP Controller Hierarchy)" as PortUI
         component "SQLite & JSON Audit Adapter\n<<Repository Pattern>>\n(NIS 2 / EU CRA Persistence)" as PortRepo
     }
@@ -61,13 +61,13 @@ package "Tier 2: Dashield Fleet Orchestrator (Unified Python Hexagonal OOP Archi
     package "Dashield Application Core (Domain & MLOps Services)" as AppCore {
         component "DashieldOrchestratorFacade\n<<Facade Pattern>>" as CoreFacade
         component "TelemetryEventBus\n<<Observer Pattern>>" as CoreBus
-        component "ShadowAuditEnsembleService\n(100-Tree Random Forest FN Hunter)" as CoreShadow
+        component "ShadowAuditVerifierService\n(Unconstrained Host CART FN Hunter)" as CoreShadow
         component "ConceptDriftAndGaugeService\n(Hybrid DDM + PSI Readiness Gauge)" as CoreDrift
-        component "C99TreeTranspilerFactory\n<<Builder / Factory Pattern>>\n(CART -> ms_tree_node_t[])" as CoreTranspiler
+        component "C99TreeTranspilerFactory\n<<Builder / Factory Pattern>>\n(CART D<=8 -> ms_tree_node_t[])" as CoreTranspiler
     }
 
     CompCodec ==> PortTransport : 24-Byte Binary Stream (CRC-16)
-    PortTransport ==> CompFSM : 8-Byte Control Cmd (Reset / OTA Tree)
+    PortTransport ==> CompFSM : 24-Byte Signed Cmd (Reset / OTA Tree)
 
     PortTransport --> CoreBus : publishes decoded frames
     CoreBus --> CoreShadow : notifies on benign audit sample
@@ -83,3 +83,4 @@ package "Tier 2: Dashield Fleet Orchestrator (Unified Python Hexagonal OOP Archi
 }
 
 @enduml
+
