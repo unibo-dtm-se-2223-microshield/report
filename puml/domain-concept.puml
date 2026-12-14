@@ -109,6 +109,23 @@ package "Fleet Supervision & MLOps Domain (Auxiliary Governance Tier)" as FleetD
     }
 }
 
+package "External Threat-Intelligence & Baseline Sources (Off-Runtime)" as ExternalSources {
+
+    class StaticBenchmarkCorpora <<Cold-Start Baseline>> {
+        + bot_iot_2018 : DatasetSnapshot
+        + edge_iiotset_2022 : DatasetSnapshot
+        + acn_advisories : ThreatDescriptor
+    }
+
+    class ExternalHoneypotCampaign <<Versioned Threat Feed>> {
+        + decoy_profile : LowInteractionIIoT
+        + capture_env : IsolatedCloudVPS
+        + output_artifact : SanitizedCSVSnapshot
+        .. Governance (Ref. Appendix B) ..
+        + GDPR IP stripping & anti-poisoning
+    }
+}
+
 IngressFrame --> FeatureExtractor : wire stream
 FeatureExtractor --> NormalizedVector : maps to
 NormalizedVector --> EdgeInferenceEngine : feeds
@@ -123,4 +140,8 @@ SecuritySupervisionConsole --> DriftRetrainingOrchestrator : operator FP feedbac
 ShadowAuditAnalyzer --> DriftRetrainingOrchestrator : verified FN telemetry
 DriftRetrainingOrchestrator --> EdgeInferenceEngine : deploys static C tree
 
+StaticBenchmarkCorpora --> DriftRetrainingOrchestrator : Day-0 baseline (ACL)
+ExternalHoneypotCampaign --> DriftRetrainingOrchestrator : versioned real-attack snapshots (ACL)
+
 @enduml
+
